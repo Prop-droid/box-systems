@@ -20,7 +20,7 @@ F_APPLOVIN_LINK = "94c5fbec-d373-4dc1-a81a-e214a42bfb58"
 REMAINING_FIELD_NAME = "Remaining h"
 DELIVERABLE_ITEM_ID = 1013
 # Status vocabulary (lowercase, exactly as ClickUp returns)
-S_LIVE = "in progress"; S_QUEUE = "to do"; S_FIX = "needs fixing"; S_BACKLOG = "backlog"
+S_LIVE = "in progress"; S_QUEUE = "to do"; S_FIX = "needs fixing"; S_BACKLOG = "backlog"; S_CS = "cs review"
 HANDOFF = {"cs review", "approved", "sent to mb", "mb - testing"}   # first entry = finished (Tomas 2026-10-27)
 MID = {"in progress", "cs review", "needs fixing"}
 CAP_H = 36.0; DAY_H = 7.2; HALF_DAY_H = 3.6
