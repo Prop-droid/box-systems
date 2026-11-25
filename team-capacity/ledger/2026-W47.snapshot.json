@@ -1,0 +1,209 @@
+{
+ "week": "2026-W47",
+ "run": "2026-11-21T06:00:00.365287+02:00",
+ "kinds": {
+  "vid": {
+   "active": 40,
+   "started": 22,
+   "finished": 23,
+   "output": 96,
+   "nf_tasks": 16,
+   "est_h": 194.0,
+   "tracked_h": 169.6,
+   "rev_rounds": 0.7,
+   "proj": 4.0,
+   "proj_parts": {
+    "mid": 4,
+    "todo_due": 2
+   },
+   "queue": {
+    "in progress": 6,
+    "cs review": 11,
+    "to do": 9
+   }
+  },
+  "img": {
+   "active": 25,
+   "started": 15,
+   "finished": 14,
+   "output": 66,
+   "nf_tasks": 6,
+   "est_h": 45.0,
+   "tracked_h": 35.9,
+   "rev_rounds": 0.5,
+   "proj": 1.0,
+   "proj_parts": {
+    "mid": 1
+   },
+   "queue": {
+    "in progress": 1,
+    "to do": 12,
+    "needs fixing": 1,
+    "cs review": 1
+   }
+  }
+ },
+ "per": {
+  "ANA": {
+   "tracked": 18.037673333333334,
+   "fin_vid": 3,
+   "est": 24.0,
+   "fin_img": 1
+  },
+  "KAR": {
+   "tracked": 36.416666666666664,
+   "fin_vid": 5,
+   "est": 32.0
+  },
+  "LEO": {
+   "tracked": 32.916049722222226,
+   "fin_vid": 5,
+   "est": 40.0
+  },
+  "AYC": {
+   "tracked": 25.720039444444442,
+   "fin_img": 13,
+   "est": 41.0
+  },
+  "IGN": {
+   "tracked": 41.0,
+   "fin_vid": 5,
+   "est": 36.0
+  },
+  "AGU": {
+   "fin_vid": 7,
+   "est": 46.0,
+   "tracked": 35.5
+  },
+  "MAR": {
+   "tracked": 15.920073055555555,
+   "fin_vid": 3,
+   "est": 20.0
+  }
+ },
+ "open": {
+  "ANA": {
+   "img:in progress": 1,
+   "vid:in progress": 1,
+   "vid:to do": 4,
+   "vid:cs review": 1,
+   "img:to do": 1
+  },
+  "KAR": {
+   "vid:in progress": 1,
+   "vid:cs review": 2
+  },
+  "LEO": {
+   "vid:in progress": 1,
+   "vid:cs review": 2
+  },
+  "AYC": {
+   "img:to do": 11,
+   "img:needs fixing": 1,
+   "img:cs review": 1
+  },
+  "IGN": {
+   "vid:cs review": 3
+  },
+  "AGU": {
+   "vid:cs review": 8,
+   "vid:to do": 4,
+   "vid:in progress": 1
+  },
+  "PAO": {
+   "vid:to do": 1,
+   "vid:in progress": 1
+  },
+  "MAR": {
+   "vid:in progress": 1
+  }
+ },
+ "capacity": {
+  "IGN": 36.0,
+  "LEO": 28.8,
+  "AGU": 36.0,
+  "PAO": 0.0,
+  "KAR": 36.0,
+  "MAR": 0.0,
+  "ANA": 36.0,
+  "AYC": 36.0
+ },
+ "days_off": {
+  "IGN": [],
+  "LEO": [
+   [
+    "2026-11-16",
+    7.2,
+    "Holiday \u2013 Out of Office"
+   ]
+  ],
+  "AGU": [],
+  "PAO": [
+   [
+    "2026-11-16",
+    7.2,
+    "Paolo Off National Holiday Philipines"
+   ],
+   [
+    "2026-11-17",
+    7.2,
+    "Paolo Off National Holiday Philipines"
+   ],
+   [
+    "2026-11-18",
+    7.2,
+    "Paolo Off National Holiday Philipines"
+   ],
+   [
+    "2026-11-19",
+    7.2,
+    "Paolo - Sick leave"
+   ],
+   [
+    "2026-11-20",
+    7.2,
+    "Paolo - Sick leave"
+   ]
+  ],
+  "KAR": [],
+  "MAR": [
+   [
+    "2026-11-20",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-23",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-24",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-25",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-26",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-27",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-30",
+    7.2,
+    "Marcos - Vacation"
+   ]
+  ],
+  "ANA": [],
+  "AYC": []
+ }
+}

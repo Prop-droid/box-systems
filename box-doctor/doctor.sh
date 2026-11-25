@@ -44,6 +44,10 @@ for scope in "--user" "--system"; do
   while IFS= read -r u; do
     [ -n "$u" ] || continue
     echo "$u" | grep -qE "$IGNORE_FAILED_UNITS" && continue
+    # A systemd-run temp server that hit its runtime limit is an expired share, not a failure: clear it.
+    if [ "$scope" = "--user" ] && [ "$(systemctl --user show "$u" -p Transient -p Result 2>/dev/null | sort | paste -sd,)" = "Result=timeout,Transient=yes" ]; then
+      systemctl --user reset-failed "$u" 2>/dev/null && { fix "cleared expired transient unit: $u"; continue; }
+    fi
     fail "failed unit (${scope#--}): $u"
   done < <(systemctl $scope --failed --plain --no-legend 2>/dev/null | sed 's/^[●× ]*//' | awk '{print $1}')
 done

@@ -1,0 +1,14 @@
+[Unit]
+Description=ClickUp Filename Tool (Next.js, :3200, published via Funnel :8443 /fnt/<slug>/)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/clickup-filename-tool
+# CLICKUP_TOKEN / CLICKUP_TEAM_ID / NEXT_PUBLIC_BASE_PATH live in .env.local (gitignored, mode 600); Next loads it.
+ExecStart=%h/clickup-filename-tool/node_modules/.bin/next start -p 3200 -H 127.0.0.1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

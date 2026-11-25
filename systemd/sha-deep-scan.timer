@@ -1,0 +1,7 @@
+[Unit]
+Description=sha-deep-scan timer (Sunday evening, before the Monday report)
+[Timer]
+OnCalendar=Sun *-*-* 20:00:00
+Persistent=true
+[Install]
+WantedBy=timers.target

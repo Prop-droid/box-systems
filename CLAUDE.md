@@ -38,7 +38,9 @@ command to prove a change works before the timer fires.
   Before the Claude pass, `flag_comments.py` runs Laya yes/no flags (adverse,
   order/site problem, subscription, price) over every comment → `{{FLAGS}}`
   prompt block + `out/flags-DATE.jsonl`. Fail-soft if laya.service is down.
-- **compliance-scrub/** — daily 05:45 deterministic banned-claims scan
+- **compliance-scrub/** — RETIRED 2026-11-23 (timer off, units in `systemd/retired/`; the
+  compliance gate now runs before the ClickUp push, and `brain-push/gate.py` still calls `scan.py`).
+  Not in the watchdog lists. Was: daily 05:45 deterministic banned-claims scan
   (compliance-eval policy.json) over *.md changed <25h in ~/brain shippable-copy
   surfaces (skips VOC/survey/personas: real customer data, never fixed);
   digest to Discord #creative on hits, silent when clean.
@@ -206,6 +208,36 @@ command to prove a change works before the timer fires.
   funnel 8443). A sleeping Mac is normal (exit 0, last data stays); the run
   fails after 100 h without a good sync, or at once with `SCHEMA_CHANGED` when
   Wispr changes `flow.sqlite` (fix `export_mac.py`). Dry run: `bash run.sh`.
+
+- **workday-tracker/** - daily 05:15 (`workday-tracker.timer`): `run_daily.sh` →
+  `clickup_day.py` counts yesterday's ClickUp chat messages, task comments,
+  mentions of Tomas, his active hours (first/last own message) and a snapshot of
+  his open assigned tasks. READ-ONLY, no posts, no LLM. Tomas asked for
+  workspace-wide chat + all his assigned tasks here, so this job is the stated
+  exception to the list-901110066469-only rule. Box jobs that post with his
+  token are excluded through `BOT_PREFIXES` (add a prefix when a new job posts
+  to chat). Data lives outside git in `~/.local/share/workday-tracker/` (counts
+  and channel names, never message text). Backfill: `clickup_day.py --days 14`
+  (about 5 min; comments are a lower bound, 300-task cap). Planned next parts:
+  ActivityWatch pull over `ssh mac`, Garmin wake time, calendar, weekly review.
+  Second job, Mon-Fri hourly 08:20-20:20 (`workday-todos.timer`): `run_todos.sh`
+  → `clickup_todos.py` reads his chats (DMs, group DMs, channel parts around his
+  messages and mentions) and the comments on his tasks for the last 10 days, and
+  one headless Claude pass (Sonnet, `--tools ""`, cwd in a temp dir) returns the
+  open action items: `mine` and `owed`. Output `todos.json` in the same data
+  folder; CCC `/calls` reads it ("Mine, from ClickUp", "Owed to me > From
+  ClickUp") and ticks go to `wispr-board.service`, so both item sources share
+  one tick state. `todo_fetch_cache.json` makes a run read only channels and
+  tasks that changed (about 20 s with no change; the first run or `--all` takes
+  about 6 min and 6 Claude batches). Item key = sha1(conversation, source
+  message, kind, ordinal), so a tick survives a reworded item. Items leave after
+  21 days with no activity. Dry run: `python3 clickup_todos.py --dry`.
+  The same hourly runner first calls `aw_day.py` (best effort, a sleeping Mac is
+  normal): it reads ActivityWatch on the Mac over `ssh mac` and writes
+  `aw_days.jsonl` (work hours, first/last, longest focus block, app switches,
+  top apps and sites; last 7 days recomputed each run). Work time = input time
+  + idle time inside a call (Tomas 2026-11-24). A call = a Meet/Zoom/Teams
+  window in focus; sightings under 20 min apart are one call. Log `logs/aw.log`.
 
 ## systemd user-unit patterns
 

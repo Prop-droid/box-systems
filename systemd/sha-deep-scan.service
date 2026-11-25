@@ -1,0 +1,8 @@
+[Unit]
+Description=SHA deep tag scan (Gemini) of Meta assets over $300, last 8 weeks
+[Service]
+Type=oneshot
+WorkingDirectory=%h/brain/systems/sha-deep-scan
+ExecStart=/usr/bin/python3 %h/brain/systems/sha-deep-scan/scan.py --workers 3
+StandardOutput=append:%h/brain/projects/2026-11/sha-deep-scan/run.log
+StandardError=append:%h/brain/projects/2026-11/sha-deep-scan/run.log

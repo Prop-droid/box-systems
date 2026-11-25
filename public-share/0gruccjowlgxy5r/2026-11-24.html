@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-improve pending -- 2026-11-24</title><style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#c9d1d9;
+ --mut:#8b949e;--acc:#58a6ff;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 140px}
+h1{font-size:1.5em;margin:.2em 0 .1em}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+h2{font-size:1.15em;margin:1.8em 0 .6em;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card.on{border-color:var(--ok)}
+.head{display:flex;gap:12px;align-items:flex-start}
+.head input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--ok)}
+.pid{font-weight:700;color:var(--acc);margin-right:6px}
+.title{font-weight:600}
+.src{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);
+ border-radius:20px;padding:1px 9px;margin-top:6px}
+.f{margin-top:10px;font-size:15px}
+.f b{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:block}
+code{background:#0d1117;border:1px solid var(--line);padding:.1em .35em;border-radius:5px;font-size:.88em;word-break:break-word}
+.md ul{padding-left:1.2em}.md p{margin:.5em 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#010409;border-top:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+#cmd{flex:1;font:14px ui-monospace,Menlo,monospace;background:var(--card);color:var(--fg);
+ border:1px solid var(--line);border-radius:8px;padding:10px}
+button{font:600 14px inherit;background:var(--ok);color:#04130a;border:0;border-radius:8px;padding:10px 14px}
+</style></head><body><div class="wrap">
+<h1>Self-improve pending -- 2026-11-24</h1>
+<div class="sub">Tick items, copy the line, paste it in Discord #dev. Source: ~/systems/self-improve/pending.md</div>
+<div class="md"><p>Apply protocol: reply in Discord #dev with "self-improve: apply P2, P4" (or "skip P3").
+The dispatched session reads this file, applies exactly the named items (baseline
+commit first when touching ~/systems or skills), moves them to applied.md, and
+replies with proof.</p>
+<p>All ten handled 2026-11-24 (see applied.md): P2, P4, P5, P6, P7, P9, P10 applied; P1, P3, P8 closed with no change. Nothing open.</p>
+<h2>Routed to creative-feedback gate</h2>
+<ul>
+<li>shameless-script hook style: hooks must be broad, universal, taste/low-cal first; no product mention in hook; no fiber lead (task-lessons prop_a3f8c291, 3 supporting records) -- requires keep_best_gate eval before promotion</li>
+</ul>
+<hr />
+<p>Cut 9 low-leverage items (see source reports): CCC smoke-check process leak, TV-PC kernel regression diagnostic order, move conventions/synced out of skills/, dr-script/email-copy/landing-page-copy slash-command audit, merge feedback_save_to_gdrive into account_hard_separation, settings.json growth investigation, gbrain stale Mini Bites offer copy, gbrain stale TV gaming build description, gbrain stale EA bot effort level.</p></div></div>
+<div class="bar"><div class="in"><input id="cmd" readonly placeholder="tick proposals to build the reply">
+<button id="cp">Copy</button></div></div><script>
+const boxes=[...document.querySelectorAll('input[data-p]')],cmd=document.getElementById('cmd');
+function upd(){const on=boxes.filter(b=>b.checked).map(b=>b.dataset.p);
+ boxes.forEach(b=>b.closest('.card').classList.toggle('on',b.checked));
+ cmd.value=on.length?'self-improve: apply '+on.join(', '):'';}
+boxes.forEach(b=>b.addEventListener('change',upd));
+document.getElementById('cp').onclick=()=>{cmd.select();
+ (navigator.clipboard?navigator.clipboard.writeText(cmd.value):Promise.reject())
+ .catch(()=>document.execCommand('copy'));};
+</script></body></html>

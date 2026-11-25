@@ -1,0 +1,7 @@
+[Unit]
+Description=workday-todos timer (Mon-Fri hourly 08:20-20:20)
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08..20:20:00
+Persistent=true
+[Install]
+WantedBy=timers.target

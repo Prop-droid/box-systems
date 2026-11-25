@@ -1,15 +1,14 @@
 # ~/systems QA smoke report
 
-- Run: 2026-11-15 08:00:00 EET
+- Run: 2026-11-22 08:00:00 EET
 - Host: tomas-agent-box
-- Checks: 10 pass, 0 fail, 16 gaps (no safe dry-run)
+- Checks: 9 pass, 0 fail, 16 gaps (no safe dry-run)
 
 ## PASS
 
 - research-lanes — research-agent lanes unit tests
 - compliance-eval — compliance-eval scorer test
 - creative-feedback — creative-feedback gate/promote tests
-- usage-guard — usage-guard run + window JSON parses
 - fable-resume — fable-resume no-op / launch
 - md-server — md-server serving :8092 (401 = up, Basic auth)
 - bq-clickup-perf — bq-clickup-perf PERF_DRY_RUN (writes nothing)

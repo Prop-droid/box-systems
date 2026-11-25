@@ -1,0 +1,5 @@
+[Unit]
+Description=workday-tracker (daily ClickUp message, comment and mention counts, read-only)
+[Service]
+Type=oneshot
+ExecStart=%h/systems/workday-tracker/run_daily.sh

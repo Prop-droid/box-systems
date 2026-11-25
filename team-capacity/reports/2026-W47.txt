@@ -1,0 +1,41 @@
+WEEK SPRINT S47 (Nov 16 – Nov 21)
+
+TOMAS – TOTAL TEAM PERFORMANCE
+
+Days-off
+Leonardo out 1 day(s) (Holiday – Out of Office)
+Paolo out 5 day(s) (Paolo - Sick leave; Paolo Off National Holiday Philipines)
+Marcos out 7 day(s) (Marcos - Vacation)
+
+VIDEO
+Tasks with activity: 40
+Finished: 23 • started: 22 • hit needs fixing: 16
+Tracked: 169.6h • estimated on finished: 194.0h
+Average revision rounds per finished task: ~0.7
+Output: 96 videos
+Queue now: to do 9 • in progress 6 • cs review 11
+Projection next week: ~4 finished (4 in progress not yet handed off + 2 to-do due next week)
+
+IMAGE
+Tasks with activity: 25
+Finished: 14 • started: 15 • hit needs fixing: 6
+Tracked: 35.9h • estimated on finished: 45.0h
+Average revision rounds per finished task: ~0.5
+Output: 66 images
+Queue now: to do 12 • in progress 1 • cs review 1 • needs fixing 1
+Projection next week: ~1 finished (1 in progress not yet handed off + 0 to-do due next week)
+
+TEAM
+Tracked vs capacity: 205.5h / 209h → 98% used
+Finished tasks: 186.8h tracked vs 239.0h estimated → 0.78 actual/estimate
+Hours on tasks not yet finished: 18.7h (carries forward)
+Finished total: 37
+Estimate reverts this week: 0
+
+Per person (video finished / image finished / tracked h of capacity)
+IGN 5 / 0 / 41.0h of 36h • KAR 5 / 0 / 36.4h of 36h • AGU 7 / 0 / 35.5h of 36h • LEO 5 / 0 / 32.9h of 29h • AYC 0 / 13 / 25.7h of 36h • ANA 3 / 1 / 18.0h of 36h • MAR 3 / 0 / 15.9h of 0h • PAO 0 / 0 / 0.0h of 0h
+
+Output counted from Air (no OUTPUT line): SH-21560: no OUTPUT line, Air=0 (HTTP Error 404: Not Found); SH-21535: no OUTPUT line, Air=5; SH-21445: no OUTPUT line, Air=10; SH-21409: no OUTPUT line, Air=5; SH-21266: no OUTPUT line, Air=5; SH-21262: no OUTPUT line, Air=4; SH-21254: no OUTPUT line, Air=0 (no link)
+
+INSIGHTS
+Video carried the week with 23 finished against 14 images, and the team ran at 98% of capacity while finishing work at 0.78 of estimate, even with MAR, PAO and LEO out for part or all of the week. Revisions cluster in video, where 16 of 40 active tasks hit needs fixing at about 0.7 rounds per finished task, versus 6 of 25 and about 0.5 rounds on images. Unfinished work piles up in two places: AGU holds 8 video tasks in CS review plus 4 to do, and AYC has 11 image tasks still in to do, while IGN, KAR and LEO each carry 2 to 3 items waiting in CS review. Free capacity sits with ANA, who tracked only 18.0h of 36h and has 4 video tasks in to do, and with AYC for image work once the backlog is picked up, whereas IGN, KAR and LEO were already over or at capacity and AGU is stretched by review volume.

@@ -167,10 +167,10 @@
   },
   {
    "id": "only_nutrient_stat",
-   "why": "'Only' before a nutrient stat = unauthorized nutrient content claim (Jun 2026 counsel; explicit for net carbs, treat same for sugar/calories/fiber pending Seth). Use bare stats",
+   "why": "'Only'/'just' before a nutrient stat = unauthorized nutrient content claim (Jun 2026 counsel). Use bare stats",
    "patterns": [
-    "\\bonly \\d+ ?g (of )?(sugar|net carbs?|carbs?|fiber)",
-    "\\bonly \\d+ calories?",
+    "\\b(only|just) (\\d+|one|two|three|four|five|six|seven|eight|nine|ten|seventy) ?(g|grams?) (of )?(sugar|net carbs?|carbs?|fiber)",
+    "\\b(only|just) (\\d+|one|two|three|four|five|six|seven|eight|nine|ten|seventy) calories?",
     "\\b\\d+ ?g net carbs? or less"
    ]
   },
