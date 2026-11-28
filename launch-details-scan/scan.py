@@ -58,13 +58,15 @@ FIELDS = {
 
 # ClickBot channel-distribution subtask names — never report these
 EXCLUDE_NAME = re.compile(
-    r"applovin|tiktok|facebook\s*-|bc/cc|retargeting|scaling|-\s*cpp", re.I)
+    r"applovin|tiktok|facebook\s*-|bc/cc|retargeting|scaling|-\s*cpp"
+    # Walmart TV recuts carry no FB launch fields (Tomas 2026-11-28: "skip WallmartTv tasks")
+    r"|walmart[\s_-]*tv", re.I)
 
 # 40-bag cuts whose ONLY gap is the LP are on hold: Tomas is waiting on the new
 # 40-bag LP URL and keeps LP empty on purpose (2026-10-16, restated 10-23). They
 # go in a one-line "held" note, not the missing count. Set to None to un-hold.
-# _HT_ = Holiday Toast LTE: no LP yet, LP left empty on purpose (Tomas 2026-11-18).
-HOLD_LP_ONLY = re.compile(r"40[\s_-]*bag|_HT_", re.I)
+# _HT_ hold removed 2026-11-26: HT LPs exist (gift guide + GWP).
+HOLD_LP_ONLY = re.compile(r"40[\s_-]*bag", re.I)
 
 
 def log(msg):
