@@ -22,6 +22,21 @@ Rules:
   (shameless-script, dr-script, briefs) does NOT belong here - list it under
   "Routed to creative-feedback gate" instead; that loop has its own eval-gated
   promotion (keep_best_gate).
+- Already handled: the last block, "ALREADY HANDLED", is the apply log. It records
+  what earlier apply sessions did with earlier proposals. It is context, never a
+  proposal source. Check every candidate against it before you keep it:
+  - Drop the candidate when the log shows the same underlying fix as applied,
+    "ALREADY SATISFIED", "ALREADY IN MEMORY", "NO-OP", or "NOT APPLIED" for a wrong
+    premise, and the source report has no evidence dated after that log entry.
+    A source report dated before the log entry is always stale for that item.
+  - Keep it only when the report shows a new occurrence after the log entry, or
+    when the log says the item still waits for Tomas. Then end the title with
+    "(repeat of <log date> P<n>: <outcome in 2 to 4 words>)" and say in the
+    Evidence line what is new since that entry.
+  - When the log closed an item for a wrong premise, the same claim again is not
+    new evidence. The repeat must answer the reason the log gives.
+  - Dropped items do not count toward the cap of 10. List them on one final line:
+    "Dropped N already-handled items: <short name> (<log date>); ...".
 - No em dashes or en dashes anywhere.
 - If every block is empty or stale, output the header plus "No open proposals this week."
 
@@ -45,3 +60,6 @@ replies with proof.
 
 ## Routed to creative-feedback gate
 - <item> (only if any)
+
+Cut N low-leverage items (see source reports): <names>   (only if any)
+Dropped N already-handled items: <short name> (<log date>); ...   (only if any)

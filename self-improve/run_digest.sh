@@ -11,6 +11,8 @@
 # and memory/project_self_improve_loop.md).
 #
 # Manual run: bash run_digest.sh   (burns Claude window tokens, posts to Discord)
+# Dry run:    DIGEST_DRY=1 bash run_digest.sh   (builds the prompt only, prints its
+#             path; no LLM call, no Discord post, pending.md stays as it is)
 set -uo pipefail
 export PATH="/usr/local/bin:/usr/bin:/bin:$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 
@@ -21,6 +23,7 @@ mkdir -p "$LOG_DIR" "$DIR/archive"
 TS="$(date +%Y-%m-%d_%H%M%S)"
 TODAY="$(date +%Y-%m-%d)"
 LOG="$LOG_DIR/digest-$TS.log"
+exec 3>&1            # keep the caller's stdout for the dry-run path line
 exec >>"$LOG" 2>&1
 echo "=== self-improve digest $TS ==="
 START=$SECONDS
@@ -28,6 +31,8 @@ START=$SECONDS
 [ -f "$SYS/lib/hermes_fallback.sh" ] && . "$SYS/lib/hermes_fallback.sh"
 
 MAX_AGE_DAYS=8          # weekly sources; monthly ones only included when fresh
+HANDLED_DAYS=45         # applied.md look-back: monthly report window (32 d) + margin
+HANDLED_MAX_BYTES=60000
 CLAUDE_BIN="/usr/local/bin/claude-max"
 MODEL="claude-sonnet-4-6"
 
@@ -59,6 +64,47 @@ add_block "CREATIVE-FEEDBACK PROPOSALS" "$SYS/creative-feedback/proposals.md"
 if [ "$blocks" -eq 0 ]; then
   echo "no fresh source reports; nothing to digest"
   rm -f "$PROMPT_TMP"
+  exit 0
+fi
+
+# Already-handled log (2026-12-01). The apply sessions write what they did with
+# each proposal into applied.md. Without it the digest re-proposed closed items
+# every week: a monthly report stays "fresh" for 32 days, longer than its fix,
+# and the weekly agents re-find things that already exist. The newest sections
+# go into the prompt as context. It is NOT a source, so it stays out of $blocks.
+HANDLED_TMP="$(mktemp)"
+python3 - "$DIR/applied.md" "$HANDLED_DAYS" "$HANDLED_MAX_BYTES" > "$HANDLED_TMP" <<'PY' || true
+import datetime, pathlib, re, sys
+path, days, cap = pathlib.Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+if not path.exists():
+    sys.exit(0)
+cutoff = datetime.date.today() - datetime.timedelta(days=days)
+sections = re.split(r'(?m)^(?=## \d{4}-\d{2}-\d{2})', path.read_text(encoding='utf-8'))
+keep, size = [], 0
+for sec in reversed(sections):                     # newest first
+    m = re.match(r'## (\d{4})-(\d{2})-(\d{2})', sec)
+    if not m or datetime.date(*map(int, m.groups())) < cutoff:
+        continue
+    size += len(sec.encode())
+    if keep and size > cap:
+        break
+    keep.append(sec.strip())
+print('\n\n'.join(reversed(keep)))
+PY
+if [ -s "$HANDLED_TMP" ] && grep -q '^## ' "$HANDLED_TMP"; then
+  { echo; echo "=== ALREADY HANDLED (applied.md, last $HANDLED_DAYS days; context, NOT a proposal source) ==="
+    cat "$HANDLED_TMP"; } >> "$PROMPT_TMP"
+  echo "included: already-handled log <- applied.md ($(grep -c '^## ' "$HANDLED_TMP") section(s), $(wc -c < "$HANDLED_TMP") bytes)"
+else
+  echo "WARN: no already-handled log (applied.md missing or no section in the last $HANDLED_DAYS days)"
+fi
+rm -f "$HANDLED_TMP"
+
+if [ "${DIGEST_DRY:-0}" = 1 ]; then
+  DRY_OUT="$LOG_DIR/prompt-$TS.txt"
+  mv "$PROMPT_TMP" "$DRY_OUT"
+  echo "dry run: prompt at $DRY_OUT ($blocks source block(s)); no LLM call, no post"
+  echo "$DRY_OUT" >&3
   exit 0
 fi
 
