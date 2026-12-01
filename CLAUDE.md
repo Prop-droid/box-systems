@@ -314,7 +314,7 @@ command to prove a change works before the timer fires.
   and the user manager env, so every user service/timer uses it instead of the
   ~30d login (services started earlier need a restart). Headless only: interactive
   claude with it set hits the onboarding screen. Renew before ~2027-11-06; details in
-  memory reference_box_claude_long_lived_token.
+  memory reference_box_claude_setup.
 - One-shot headless runs must finish synchronously — never background a child
   and "wait for a notification" (there is none; two fable agents died this way).
 - Hook opt-out for crons where relevant: `export RTK_HOOK_OFF=1`.
