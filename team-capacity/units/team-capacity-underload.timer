@@ -1,0 +1,7 @@
+[Unit]
+Description=team-capacity underload alert (Mon 09:00 after the rollover, Wed 09:00 Vilnius)
+[Timer]
+OnCalendar=Mon,Wed *-*-* 09:00:00
+Persistent=true
+[Install]
+WantedBy=timers.target

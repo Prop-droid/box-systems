@@ -1,0 +1,7 @@
+[Unit]
+Description=team-capacity underload alert: editors/designer with 7.2h+ free this week -> Discord #creative
+[Service]
+Type=oneshot
+WorkingDirectory=%h/systems/team-capacity
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/systems/team-capacity/underload.py --auto
