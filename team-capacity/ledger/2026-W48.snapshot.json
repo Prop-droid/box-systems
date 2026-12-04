@@ -1,0 +1,191 @@
+{
+ "week": "2026-W48",
+ "run": "2026-11-28T06:00:00.372241+02:00",
+ "kinds": {
+  "vid": {
+   "active": 57,
+   "finished": 23,
+   "output": 104,
+   "started": 21,
+   "nf_tasks": 15,
+   "est_h": 196.0,
+   "tracked_h": 175.1,
+   "rev_rounds": 0.7,
+   "proj": 6.0,
+   "proj_parts": {
+    "todo_due": 5,
+    "mid": 5
+   },
+   "queue": {
+    "to do": 14,
+    "cs review": 10,
+    "in progress": 8
+   }
+  },
+  "img": {
+   "active": 23,
+   "finished": 16,
+   "output": 80,
+   "started": 17,
+   "nf_tasks": 12,
+   "est_h": 58.0,
+   "tracked_h": 41.4,
+   "rev_rounds": 0.8,
+   "proj": 1.0,
+   "proj_parts": {
+    "mid": 1
+   },
+   "queue": {
+    "in progress": 2,
+    "to do": 3
+   }
+  }
+ },
+ "per": {
+  "ANA": {
+   "tracked": 23.129359722222222,
+   "fin_vid": 2,
+   "est": 12.0
+  },
+  "LEO": {
+   "tracked": 38.51812916666667,
+   "fin_vid": 5,
+   "est": 28.0
+  },
+  "AYC": {
+   "tracked": 33.26137333333333,
+   "fin_img": 16,
+   "est": 58.0
+  },
+  "AGU": {
+   "tracked": 27.916666666666668,
+   "fin_vid": 4,
+   "est": 22.0
+  },
+  "IGN": {
+   "tracked": 28.0,
+   "fin_vid": 4,
+   "est": 34.0
+  },
+  "KAR": {
+   "tracked": 30.1,
+   "fin_vid": 6,
+   "est": 50.0
+  },
+  "PAO": {
+   "fin_vid": 7,
+   "est": 50.0,
+   "tracked": 35.61666666666667
+  }
+ },
+ "open": {
+  "ANA": {
+   "vid:to do": 9,
+   "vid:in progress": 1,
+   "vid:cs review": 1
+  },
+  "PAO": {
+   "vid:to do": 1,
+   "vid:cs review": 4,
+   "vid:in progress": 1
+  },
+  "LEO": {
+   "vid:cs review": 4,
+   "vid:in progress": 1
+  },
+  "AGU": {
+   "vid:cs review": 3,
+   "vid:in progress": 1,
+   "vid:to do": 3
+  },
+  "IGN": {
+   "vid:in progress": 3,
+   "vid:to do": 2,
+   "vid:cs review": 1
+  },
+  "KAR": {
+   "vid:cs review": 2
+  },
+  "AYC": {
+   "img:in progress": 2,
+   "img:to do": 3
+  },
+  "MAR": {
+   "vid:in progress": 1
+  }
+ },
+ "capacity": {
+  "IGN": 28.8,
+  "LEO": 36.0,
+  "AGU": 28.8,
+  "PAO": 36.0,
+  "KAR": 28.8,
+  "MAR": 0.0,
+  "ANA": 36.0,
+  "AYC": 36.0
+ },
+ "days_off": {
+  "IGN": [
+   [
+    "2026-11-23",
+    7.2,
+    "National Sovereignty Day"
+   ]
+  ],
+  "LEO": [],
+  "AGU": [
+   [
+    "2026-11-23",
+    7.2,
+    "National Sovereignty Day"
+   ]
+  ],
+  "PAO": [],
+  "KAR": [
+   [
+    "2026-11-23",
+    7.2,
+    "National Sovereignty Day"
+   ]
+  ],
+  "MAR": [
+   [
+    "2026-11-20",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-23",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-24",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-25",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-26",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-27",
+    7.2,
+    "Marcos - Vacation"
+   ],
+   [
+    "2026-11-30",
+    7.2,
+    "Marcos - Vacation"
+   ]
+  ],
+  "ANA": [],
+  "AYC": []
+ }
+}

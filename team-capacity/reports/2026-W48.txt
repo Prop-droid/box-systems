@@ -1,0 +1,42 @@
+WEEK SPRINT S48 (Nov 23 – Nov 28)
+
+TOMAS – TOTAL TEAM PERFORMANCE
+
+Days-off
+Ignacio out 1 day(s) (National Sovereignty Day)
+Agustina out 1 day(s) (National Sovereignty Day)
+Karen out 1 day(s) (National Sovereignty Day)
+Marcos out 7 day(s) (Marcos - Vacation)
+
+VIDEO
+Tasks with activity: 57
+Finished: 23 • started: 21 • hit needs fixing: 15
+Tracked: 175.1h • estimated on finished: 196.0h
+Average revision rounds per finished task: ~0.7
+Output: 104 videos
+Queue now: to do 14 • in progress 8 • cs review 10
+Projection next week: ~6 finished (5 in progress not yet handed off + 5 to-do due next week)
+
+IMAGE
+Tasks with activity: 23
+Finished: 16 • started: 17 • hit needs fixing: 12
+Tracked: 41.4h • estimated on finished: 58.0h
+Average revision rounds per finished task: ~0.8
+Output: 80 images
+Queue now: to do 3 • in progress 2
+Projection next week: ~1 finished (1 in progress not yet handed off + 0 to-do due next week)
+
+TEAM
+Tracked vs capacity: 216.5h / 230h → 94% used
+Finished tasks: 183.2h tracked vs 254.0h estimated → 0.72 actual/estimate
+Hours on tasks not yet finished: 33.4h (carries forward)
+Finished total: 39
+Estimate reverts this week: 0
+
+Per person (video finished / image finished / tracked h of capacity)
+LEO 5 / 0 / 38.5h of 36h • PAO 7 / 0 / 35.6h of 36h • AYC 0 / 16 / 33.3h of 36h • KAR 6 / 0 / 30.1h of 29h • IGN 4 / 0 / 28.0h of 29h • AGU 4 / 0 / 27.9h of 29h • ANA 2 / 0 / 23.1h of 36h • MAR 0 / 0 / 0.0h of 0h
+
+Output counted from Air (no OUTPUT line): SH-21695: no OUTPUT line, Air=5; SH-21656: no OUTPUT line, Air=5; SH-21652: no OUTPUT line, Air=3; SH-21607: no OUTPUT line, Air=5; SH-21603: no OUTPUT line, Air=8; SH-21599: no OUTPUT line, Air=5; SH-21595: no OUTPUT line, Air=5; SH-21591: no OUTPUT line, Air=10; SH-21558: no OUTPUT line, Air=5; SH-21535: no OUTPUT line, Air=5; SH-21534: no OUTPUT line, Air=0 (no link); SH-21533: no OUTPUT line, Air=3; SH-21532: no OUTPUT line, Air=6; SH-21531: no OUTPUT line, Air=4; SH-21527: no OUTPUT line, Air=0 (no link); SH-21445: no OUTPUT line, Air=5
+
+INSIGHTS
+Output hit 104 videos and 80 images with 39 tasks finished, and the team used 94% of capacity at 0.72 actual to estimate, so finished work came in well under estimate. Revisions cluster in image, where 12 of 16 finished tasks hit needs fixing at about 0.8 rounds each, against 15 of 23 in video at about 0.7. Unfinished work piles up most on ANA with 11 open video tasks (9 still in to do), followed by AGU and PAO with 7 and 6 open, and by cs review at LEO (4) and PAO (4), while AYC has 5 image tasks open. Free capacity sits with ANA at roughly 13h unused, though that is offset by her 9 untouched to-dos, and with AYC, who has the lightest queue of the team but only about 3h of headroom, while LEO and KAR ran over their hours and MAR was out all week.

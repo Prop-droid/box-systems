@@ -1,6 +1,6 @@
 # ~/systems QA smoke report
 
-- Run: 2026-11-22 08:00:00 EET
+- Run: 2026-11-29 08:00:00 EET
 - Host: tomas-agent-box
 - Checks: 9 pass, 0 fail, 16 gaps (no safe dry-run)
 
