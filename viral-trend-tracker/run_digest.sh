@@ -46,6 +46,9 @@ for attempt in 1 2 3; do
 done
 grep -q "Viral trends" "$RAW" || fail "claude produced no valid digest after 3 attempts"
 
+# Outlier posts block: deterministic, from ingest_outliers.py (Monday lane), never LLM-written.
+python3 "$BASE/ingest_outliers.py" --digest-block >> "$RAW" || echo "outlier block failed, digest goes out without it"
+
 if [ "${DRY_RUN:-0}" = "1" ]; then
   echo "--- DRY_RUN draft ---"; cat "$RAW"; exit 0
 fi

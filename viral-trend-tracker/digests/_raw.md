@@ -1,18 +1,16 @@
-📈 **Viral trends — week of Nov 23**
+📈 **Viral trends — week of Nov 30**
 
 **3 trends worth knowing**
 
-- **late night snacks** — Rising on Reddit, X, and YouTube (TMS 70.7); top YouTube videos pulling 11-18M views each. SHA lives here already — the nightly treat frame is exactly what this audience is searching for, and the content volume means paid ads can ride organic intent.
+- **fibermaxxing**: Rising on Reddit (76.7) and YouTube (83.3); a "7 days of fibermaxxing" challenge video hit 122K views and X threads are running on the 11g-vs-30g daily gap. SHA at 26g per bag is the exact answer to that gap, delivered as candy rather than a supplement.
 
-- **low calorie snacks** — Rising on X and YouTube (TMS 72.6, 2 corroborating sources). The conversation is about snacks that don't require guilt math. SHA's 70-calorie bag is a literal answer — the number wins without any health claims needed.
+- **functional candy**: Fastest-accelerating candy-category term this week across Reddit and X (acceleration 0.76); a "Candy 3.0" thread from the RX Bar co-founder is circulating and trade press is picking it up. SHA already lives in this category and can claim the label before anyone else does.
 
-- **freeze dried candy** — Fastest-accelerating candy-format term in the data (TMS 56.2, velocity 0.36, acceleration 0.64), driven by Reddit and X. The audience is hunting for candy novelty. SHA slots in as the version that also happens to be 70 calories — no pivot required.
+- **low sugar candy**: Five corroborating sources, 8.6K Reddit upvotes, 75 active competitor ads tracked, 11M+ YouTube views; erythritol and xylitol safety scares are pushing people toward alternatives with cleaner sweetener profiles. SHA is a direct beneficiary of this shift.
 
----
+**1 suggested brief**
 
-**Suggested brief — "The Night Snack"**
-
-Working title: *What I Eat at 10pm*
-Angle: SHA is the candy you actually keep at your nightstand — not because it's healthy, it's because it's the right treat at the right time.
-Format: Short video (15-20s), phone-shot aesthetic, bedroom setting.
-Hook direction: "I stopped raiding the kitchen at night when I found these" — spoken line, bag in hand, lights low.
+- **Title:** Fibermaxxing But Make It Candy
+- **Angle:** You have been eating sad fiber food all day to hit 30g. This is the nightly treat that closes the gap without feeling like homework.
+- **Format:** Short-form video, 15-25s
+- **Hook:** Creator holds fiber powder next to a Shameless bag. "30 grams of fiber. Pick your fighter."

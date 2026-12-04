@@ -64,13 +64,14 @@ def _cookie_header():
     return "; ".join(f"{k}={v}" for k, v in cookies.items() if k != "token_v2")
 
 
-def _page_posts(term):
-    """Same tuples as _rdt_posts, parsed from the logged-in search page."""
+def _page_posts(term, sort="relevance", t="week", limit=PER_TERM):
+    """Same tuples as _rdt_posts, parsed from the logged-in search page.
+    reddit_search.py (interactive search) calls this with its own sort/t/limit."""
     cookie = _cookie_header()
     url = "https://www.reddit.com/svc/shreddit/search/?" + urllib.parse.urlencode(
-        {"q": term, "type": "posts", "sort": "relevance", "t": "week"})
+        {"q": term, "type": "posts", "sort": sort, "t": t})
     out, seen = [], set()
-    for page in range(MAX_PAGES):
+    for page in range(max(MAX_PAGES, limit // 5)):
         req = urllib.request.Request(url, headers={
             "User-Agent": UA, "Cookie": cookie, "Accept": "text/html", "Accept-Language": "en-US,en;q=0.9"})
         body = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
@@ -86,11 +87,11 @@ def _page_posts(term):
             seen.add(link)
             out.append((html.unescape(m.group(3)), m.group(2), link, int(v.group(1)), int(c.group(1))))
         nxt = _NEXT_RE.search(body)
-        if len(out) >= PER_TERM or not marks or not nxt:
+        if len(out) >= limit or not marks or not nxt:
             break
         url = "https://www.reddit.com" + html.unescape(nxt.group(1))
         time.sleep(1)
-    return out[:PER_TERM]
+    return out[:limit]
 
 
 def heat(term):
