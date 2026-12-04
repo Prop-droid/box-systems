@@ -30,6 +30,8 @@ fi
 python3 "$HERE/extract.py" && python3 "$HERE/build_board.py" || { log "extract or build FAILED"; exit 1; }
 # Next calls from the work calendar, for the prep block. It never fails the run.
 log "$(python3 "$HERE/upcoming.py" 2>&1 | tail -1)"
+# Tick the items that later calls or ClickUp messages show as done. At most each 6 hours. It never fails the run.
+log "$(timeout 1500 python3 "$HERE/auto_done.py" 2>&1 | grep "^auto_done" | tail -1)"
 
 last="$(cat "$OK" 2>/dev/null || echo 0)"
 age_h=$(( ( $(date +%s) - last ) / 3600 ))

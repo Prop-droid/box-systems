@@ -53,6 +53,7 @@ Rules:
 - A question to Tomas that he did not answer is "mine". A question from Tomas that got no answer is "owed".
 - Skip greetings, thanks, status news with no request, and things other people must do for other people.
 - Skip automated posts (reports, leaderboards, sprint summaries, bot pings), also when Tomas is the author.
+- Skip task reviews: a request that Tomas reviews or approves the assets, cuts, versions or images of a task. They are not on this list.
 - Write each item as one plain instruction, 6 to 16 words, with the concrete object (task name, file, ad, number). No names of Tomas in it.
 - "who": for "mine" the person who asks or waits; for "owed" the person who must act.
 - "msg": the id of the message where the request or promise is made.
@@ -62,6 +63,21 @@ Answer with one JSON object and nothing else:
 {"items":[{"conv":"c3","msg":"m12","kind":"mine","text":"...","who":"First Last"}]}
 If there is nothing open, answer {"items":[]}.
 """
+
+
+# Task reviews (review or approve the deliverables of a task) stay off the list (Tomas 2026-12-04).
+_REVIEW = re.compile(r"\b(review|approv)", re.I)
+_DELIVERABLE = re.compile(r"\bSH-\d|\bSHA_|\b(cuts?|assets?|versions?|videos?|images?|ads?)\b", re.I)
+def is_task_review(i):
+    t = i.get("text", "")
+    return i.get("kind") == "mine" and bool(_REVIEW.search(t)) and (i.get("src") == "comment" or bool(_DELIVERABLE.search(t)))
+
+
+_GDOC = re.compile(r"https://docs\.google\.com/(?:document|spreadsheets|presentation)/d/([A-Za-z0-9_-]{20,})")
+def with_docs(msg, raw):
+    """Keep the ids of the Google Docs that a message links. auto_done.py reads Tomas's comments on them."""
+    ids = sorted(set(_GDOC.findall(str(raw or ""))))
+    return {**msg, "docs": ids} if ids else msg
 
 
 def clean(text):
@@ -135,8 +151,9 @@ def chat_conversations(s_ms, names, cache):
         cache[ch["id"]]["conv"] = conv = {
             "id": f"chat:{ch['id']}", "where": where, "src": "chat",
             "url": f"https://app.clickup.com/{cu.WORKSPACE}/chat/r/{ch['id']}",
-            "msgs": [{"id": str(m["id"]), "ms": int(m["date"]),
-                      "who": names.get(str(m.get("user_id")), "Someone"), "text": clean(m.get("content"))}
+            "msgs": [with_docs({"id": str(m["id"]), "ms": int(m["date"]),
+                                "who": names.get(str(m.get("user_id")), "Someone"), "text": clean(m.get("content"))},
+                               m.get("content"))
                      for m in msgs[-MAX_MSGS:]],
         }
         convs.append(conv)
@@ -177,9 +194,11 @@ def comment_conversations(s_ms, cache):
             "id": f"task:{tid}", "where": name.strip(), "src": "comment",
             "url": t.get("url") or f"https://app.clickup.com/t/{tid}",
             "status": (t.get("status") or {}).get("status", ""),
-            "msgs": [{"id": str(c["id"]), "ms": int(c["date"]),
-                      "who": (c.get("user") or {}).get("username") or "Someone",
-                      "text": clean(c.get("comment_text"))} for c in cs[-MAX_MSGS:]],
+            "msgs": [with_docs({"id": str(c["id"]), "ms": int(c["date"]),
+                                "who": (c.get("user") or {}).get("username") or "Someone",
+                                "text": clean(c.get("comment_text"))},
+                               json.dumps(c.get("comment") or "") + str(c.get("comment_text") or ""))
+                     for c in cs[-MAX_MSGS:]],
         }
         convs.append(conv)
     return convs
@@ -303,7 +322,7 @@ def main(argv):
     keep_ms = int((now - dt.timedelta(days=KEEP_DAYS)).timestamp() * 1000)
     state = {k: v for k, v in state.items() if v.get("last", 0) >= keep_ms}
 
-    items = [i for v in state.values() for i in v["items"]]
+    items = [i for v in state.values() for i in v["items"] if not is_task_review(i)]
     items.sort(key=lambda i: i["date"], reverse=True)
     out = {"built": now.isoformat(timespec="seconds"),
            "mine": [i for i in items if i["kind"] == "mine"],
