@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # iteration-suggestions — twice-weekly creative iteration drop into Discord #creative.
 # Revived 2026-08-31 as the performance->iteration loop: reads the latest
-# sha-weekly-report raw data, drafts suggestions via claude -p, resolves
-# {{SH-XXXXX}} refs to task links via ClickUp REST, posts to #creative where
+# sha-weekly-report raw data, drafts suggestions via claude -p, resolves each
+# {{SH-XXXXX-N}} ref to its ClickUp task, Air file and creative image (enrich.py),
+# posts one message per suggestion with the image (post_drop.py) to #creative where
 # Tomas's "go N" reply is picked up by the Creative Lead bot (ask-first ClickUp
 # gate) and recorded by the verdict-miner. Scheduled Tue+Thu 10:00.
 set -uo pipefail
@@ -14,7 +15,6 @@ LOG="$BASE/run.log"
 WORKSPACE_ID="9011638245"
 DISCORD_CHANNEL_ID="1531648564932120737"   # #creative
 NOTIFY="$HOME/systems/lib/tg-notify.sh"
-POST="$HOME/systems/lib/discord-post.sh"
 
 mkdir -p "$DROPS"
 exec >>"$LOG" 2>&1
@@ -34,7 +34,9 @@ fi
 
 command -v claude >/dev/null || fail "claude CLI not on PATH"
 
-TOK=$(grep -rhoE 'pk_[0-9]+_[A-Z0-9]{24,}' ~/.hermes ~/.config ~/systems 2>/dev/null | sort -u | head -1)
+# Canonical token file first: the disk-wide grep also finds dead tokens (test fixtures).
+TOK=$(tr -d '[:space:]' < "$HOME/.config/clickup/pk" 2>/dev/null)
+[[ -n "$TOK" ]] || TOK=$(grep -rhoE 'pk_[0-9]+_[A-Z0-9]{24,}' ~/.hermes ~/.config ~/systems 2>/dev/null | sort -u | head -1)
 [[ -n "$TOK" ]] || fail "ClickUp pk_ token not found on disk"
 
 # ---- Latest weekly-report run dir (folder name = week-start Monday) ----
@@ -86,48 +88,19 @@ for attempt in 1 2 3; do
 done
 [[ $ok -eq 1 ]] || fail "claude output invalid after 3 attempts"
 
-# ---- Resolve {{SH-XXXXX}} -> task links ----
+# ---- Resolve {{SH-XXXXX-N}} -> ClickUp link + Air file link + creative image ----
+# enrich.py also splits the drop into one Discord message per suggestion (_post_plan.json).
 FINAL="$BASE/_final.md"
-CLICKUP_TOKEN="$TOK" RAW_FILE="$RAW" FINAL_FILE="$FINAL" \
+PLAN="$BASE/_post_plan.json"
+CLICKUP_TOKEN="$TOK" RAW_FILE="$RAW" FINAL_FILE="$FINAL" PLAN_FILE="$PLAN" \
 WORKSPACE_ID="$WORKSPACE_ID" \
-python3 - <<'PY' || fail "link resolution step errored"
-import json, os, re, sys, urllib.request
-
-tok = os.environ["CLICKUP_TOKEN"]
-ws = os.environ["WORKSPACE_ID"]
-text = open(os.environ["RAW_FILE"]).read().strip()
-# strip any preamble before the drop header
-i = text.find("🔁")
-if i > 0:
-    text = text[i:]
-
-def api(url, data=None, method="GET"):
-    req = urllib.request.Request(url, data=data, method=method,
-        headers={"Authorization": tok, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.status, json.loads(r.read().decode() or "{}")
-
-refs = sorted(set(re.findall(r"\{\{(SH-\d+)\}\}", text)))
-unresolved = []
-for ref in refs:
-    try:
-        st, d = api(f"https://api.clickup.com/api/v2/task/{ref}?custom_task_ids=true&team_id={ws}")
-        url = d.get("url") or f"https://app.clickup.com/t/{d['id']}"
-        text = text.replace("{{%s}}" % ref, f"[{ref}]({url})")
-    except Exception as e:
-        unresolved.append(ref)
-        text = text.replace("{{%s}}" % ref, ref)
-if unresolved:
-    print(f"WARN: unresolved refs: {unresolved}", file=sys.stderr)
-
-open(os.environ["FINAL_FILE"], "w").write(text)
-PY
+python3 "$BASE/enrich.py" || fail "link + image resolution step errored"
 
 if [[ "${DRY_RUN:-0}" == "1" ]]; then
   echo "[$(date)] DRY RUN done: $FINAL"
   exit 0
 fi
 
-bash "$POST" "$DISCORD_CHANNEL_ID" CREATIVE_TOKEN "$FINAL" || fail "discord post to #creative errored"
+python3 "$BASE/post_drop.py" "$DISCORD_CHANNEL_ID" CREATIVE_TOKEN "$PLAN" || fail "discord post to #creative errored"
 cp "$FINAL" "$DROPS/$TODAY.md"
 echo "[$(date)] DONE: posted + saved $DROPS/$TODAY.md"

@@ -30,205 +30,202 @@ RULES:
 - Interpret the data tables: spend/revenue/roas/orders/cpa are last-week figures; hook_rate = 3s views / impressions %, hold_rate = throughplays %, ctr_change_pct = week-over-week CTR change (fatigue signal).
 - Keep total body under ~350 words. Punchy, numbers-first, no fluff. Do not invent numbers not present in the data.
 
-## Report data week: 2026-11-16 to 2026-11-22 (label the drop with this week)
-## Today: 2026-11-24
+## Report data week: 2026-11-23 to 2026-11-29 (label the drop with this week)
+## Today: 2026-12-03
 
 ### DATA: 03_top_spend
 +------------+--------------------------------------------------------------+----------+--------+---------+------+--------+--------+
 |  creative  |                           ad_name                            | channel  | spend  | revenue | roas | orders |  cpa   |
 +------------+--------------------------------------------------------------+----------+--------+---------+------+--------+--------+
-| SH-21480-4 | SH-21480-4_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Of | facebook | 9156.0 |  7520.0 | 0.82 |   96.0 |  95.38 |
-| SH-21156-2 | SH-21156-2_SnackDealer_40BagsOneBox_IMG_BFRockersOffer_Prove | facebook | 6237.0 |  6164.0 | 0.99 |   61.0 | 102.25 |
-| Unmapped   | PROMOTE Cruva · @spiicyfinds · cruva=7673800886463876365     | facebook | 5386.0 |  4977.0 | 0.92 |   55.0 |  97.92 |
-| Unmapped   | Cruva · @spiicyfinds · 2026-09-19 · cruva=767380088646387636 | facebook | 3635.0 |  3326.0 | 0.91 |   35.0 | 103.87 |
-| Unmapped   | haydenotway_Product_20261031_trybe=750384ec                  | facebook | 3345.0 |  1317.0 | 0.39 |   23.0 | 145.44 |
-| SH-18044-5 | SH-18044-5_SHA_OG_META_IMG-1080x1350_AYC_BundleKit_Retro_Ima | facebook | 3338.0 |  2374.0 | 0.71 |   27.0 | 123.64 |
-| SH-21434-3 | SH-21434-3_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_Of | facebook | 3188.0 |  1117.0 | 0.35 |   13.0 | 245.22 |
-| SH-21477-5 | SH-21477-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Ca | facebook | 3132.0 |  2475.0 | 0.79 |   25.0 | 125.27 |
-| Unmapped   | JDealz_ShamelessSnacksLowSugarPlant-BasedGummySnacksBundle-B | facebook | 2504.0 |  2433.0 | 0.97 |   27.0 |  92.73 |
-| SH-21481-3 | SH-21481-3_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Of | facebook | 2381.0 |  1591.0 | 0.67 |   19.0 | 125.33 |
-| SH-21421-1 | SH-21421-1_SHA_MIX_META_IMG-1080x1350_AYC_MOF_40BagHaul_NewR | facebook | 2261.0 |  2112.0 | 0.93 |   21.0 | 107.66 |
-| SH-21477-5 | PROMOTE SH-21477-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackF | facebook | 1896.0 |   358.0 | 0.19 |    4.0 |  474.1 |
-| Unmapped   | MeganKinsinger_ShamelessSnacksLowSugarPlant-BasedGummySnacks | facebook | 1790.0 |  1389.0 | 0.78 |   17.0 |  105.3 |
-| Unmapped   | JessicaDines_ShamelessSnacksLowSugarPlant-BasedGummySnacksBu | facebook | 1597.0 |  1564.0 | 0.98 |   18.0 |  88.71 |
-| Unmapped   | Prestonkramer_ShamelessSnacksLowSugarPlant-BasedGummySnacksB | facebook | 1439.0 |   905.0 | 0.63 |   14.0 | 102.75 |
+| SH-21585-2 | SH-21585-2_SHA_HT_META_IMG-1080x1080_AYC_GuessWhichFlavor_Re | facebook | 9149.0 |  5842.0 | 0.64 |   82.0 | 111.58 |
+| SH-21480-4 | SH-21480-4_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Of | facebook | 7574.0 |  6097.0 | 0.81 |   71.0 | 106.68 |
+| Unmapped   | Cruva · @spiicyfinds · 2026-09-19 · cruva=767380088646387636 | facebook | 6680.0 |  5705.0 | 0.85 |   62.0 | 107.74 |
+| SH-21683-3 | SH-21683-3_SHA_MIX_META_IMG-1080x1080_TOM_IngredientPanel_Un | facebook | 5688.0 |  9973.0 | 1.75 |  134.0 |  42.45 |
+| SH-21690-8 | SH-21690-8_SHA_EN_META_1080x1080_IMG_PAT_GIF-buy-gift-keep - | facebook | 4829.0 |  8235.0 | 1.71 |   92.0 |  52.49 |
+| SH-21693-8 | SH-21693-8_SHA_EN_META_1080x1080_IMG_PAT_GIF-buy-get-reveal. | facebook | 4818.0 |  7395.0 | 1.53 |   89.0 |  54.13 |
+| SH-21567-2 | SH-21567-2_SHA_2026_S47_HT_LTE_SnackDealer_NoRestock_Meme_To | facebook | 4656.0 |  5769.0 | 1.24 |   73.0 |  63.78 |
+| SH-21575-1 | SH-21575-1_SHA_2026_S47_HT_Launch_CandySnob_HookRecuts-A_Sha | facebook | 4421.0 |  6484.0 | 1.47 |   71.0 |  62.27 |
+| SH-21692-1 | SH-21692-1_SHA_EN_META_1080x1080_IMG_PAT_candy-with-fiber-he | facebook | 4387.0 |  5774.0 | 1.32 |   68.0 |  64.52 |
+| SH-21156-2 | SH-21156-2_SnackDealer_40BagsOneBox_IMG_BFRockersOffer_Prove | facebook | 4246.0 |  4090.0 | 0.96 |   37.0 | 114.75 |
+| SH-21691-2 | SH-21691-2_SHA_EN_META_1080x1080_IMG_PAT_pick-your-flavors.p | facebook | 4163.0 |  5107.0 | 1.23 |   60.0 |  69.38 |
+| Unmapped   | JDealz_ShamelessSnacksLowSugarPlant-BasedGummySnacksBundle-B | facebook | 4017.0 |  1699.0 | 0.42 |   19.0 | 211.42 |
+| SH-21586-5 | SH-21586-5_SHA_MIX_META_IMG-1080x1080_AYC_RockersOffer_Retro | facebook | 3154.0 |  1851.0 | 0.59 |   21.0 | 150.17 |
+| SH-21682-5 | SH-21682-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_St | facebook | 2314.0 |  3437.0 | 1.49 |   41.0 |  56.45 |
+| Unmapped   | JessicaDines_ShamelessSnacksLowSugarPlant-BasedGummySnacksBu | facebook | 2233.0 |  1794.0 |  0.8 |   19.0 | 117.51 |
 +------------+--------------------------------------------------------------+----------+--------+---------+------+--------+--------+
 
 ### DATA: 04_top_roas
 +------------+--------------------------------------------------------------+----------+--------+---------+------+--------+
 |  creative  |                           ad_name                            | channel  | spend  | revenue | roas | orders |
 +------------+--------------------------------------------------------------+----------+--------+---------+------+--------+
-| Unmapped   | DennisHong_20261119_trybe=b564199e                           | facebook |  519.0 |   623.0 |  1.2 |    5.0 |
-| SH-20948-5 | SH-20948-5_SHA_2026_S42_OG_40Bag_LizardMeme_Proven_Retro_Tom | facebook |  523.0 |   550.0 | 1.05 |    5.0 |
-| Unmapped   | JDealz_ShamelessSnacksLowSugarPlant-BasedGummySnacksBundle-B | facebook | 2603.0 |  2598.0 |  1.0 |   29.0 |
-| SH-21156-2 | SH-21156-2_SnackDealer_40BagsOneBox_IMG_BFRockersOffer_Prove | facebook | 6237.0 |  6164.0 | 0.99 |   61.0 |
-| Unmapped   | JessicaDines_ShamelessSnacksLowSugarPlant-BasedGummySnacksBu | facebook | 1752.0 |  1622.0 | 0.93 |   19.0 |
-| SH-21421-1 | SH-21421-1_SHA_MIX_META_IMG-1080x1350_AYC_MOF_40BagHaul_NewR | facebook | 2277.0 |  2112.0 | 0.93 |   21.0 |
-| Unmapped   | PROMOTE Cruva · @spiicyfinds · cruva=7673800886463876365     | facebook | 5386.0 |  4977.0 | 0.92 |   55.0 |
-| Unmapped   | Cruva · @spiicyfinds · 2026-09-19 · cruva=767380088646387636 | facebook | 3635.0 |  3326.0 | 0.91 |   35.0 |
-| SH-21503-2 | SH-21503-2_SHA_OG_META_IMG-1080x1080_AYC_Offer_BlackFriday_W | facebook |  908.0 |   798.0 | 0.88 |    9.0 |
-| SH-21463-5 | SH-21463-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Of | facebook | 1182.0 |  1005.0 | 0.85 |   11.0 |
+| SH-21565-1 | SH-21565-1_SHA_HT_META_IMG-1080x1080_AYC_HaulMeme_Retro_Imag | facebook |  603.0 |  1143.0 |  1.9 |   10.0 |
+| SH-21683-3 | SH-21683-3_SHA_MIX_META_IMG-1080x1080_TOM_IngredientPanel_Un | facebook | 5689.0 |  9973.0 | 1.75 |  134.0 |
+| SH-21690-8 | SH-21690-8_SHA_EN_META_1080x1080_IMG_PAT_GIF-buy-gift-keep - | facebook | 4829.0 |  8235.0 | 1.71 |   92.0 |
+| SH-21706-3 | SH-21706-3_SHA_EN_META_1080x1080_IMG_PAT_the-sour-menu.png - | facebook | 2232.0 |  3739.0 | 1.68 |   47.0 |
+| SH-21693-8 | SH-21693-8_SHA_EN_META_1080x1080_IMG_PAT_GIF-buy-get-reveal. | facebook | 4818.0 |  7395.0 | 1.53 |   89.0 |
+| SH-21682-5 | SH-21682-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_St | facebook | 2314.0 |  3437.0 | 1.49 |   41.0 |
+| SH-21575-1 | SH-21575-1_SHA_2026_S47_HT_Launch_CandySnob_HookRecuts-A_Sha | facebook | 4504.0 |  6611.0 | 1.47 |   74.0 |
+| SH-21563-2 | SH-21563-2_SHA_HT_META_IMG-1080x1080_AYC_FlyingCandy_Product | facebook | 1119.0 |  1592.0 | 1.42 |   23.0 |
+| SH-21705-1 | SH-21705-1_SHA_EN_META_1080x1080_IMG_PAT_26g-giant.png - SH- | facebook |  595.0 |   813.0 | 1.37 |    8.0 |
+| SH-21692-1 | SH-21692-1_SHA_EN_META_1080x1080_IMG_PAT_candy-with-fiber-he | facebook | 4387.0 |  5774.0 | 1.32 |   68.0 |
 +------------+--------------------------------------------------------------+----------+--------+---------+------+--------+
 
 ### DATA: 05_losers
-+------------+--------------------------------------------------------------+----------+--------+---------+------+--------+
-|  creative  |                           ad_name                            | channel  | spend  | revenue | roas | orders |
-+------------+--------------------------------------------------------------+----------+--------+---------+------+--------+
-| Unmapped   | haydenotway_Product_20261031_trybe=750384ec                  | facebook | 3345.0 |  1317.0 | 0.39 |   23.0 |
-| SH-21434-3 | SH-21434-3_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_Of | facebook | 3268.0 |  1358.0 | 0.42 |   16.0 |
-| SH-21477-5 | PROMOTE SH-21477-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackF | facebook | 1897.0 |   358.0 | 0.19 |    4.0 |
-| SH-21434-5 | SH-21434-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_Of | facebook | 1564.0 |   647.0 | 0.41 |    7.0 |
-| SH-21478-1 | SH-21478-1_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Pr | facebook | 1467.0 |   500.0 | 0.34 |    4.0 |
-| SH-21434-3 | SH-21434-3_SHA_IMG_HolidaySale_OfferFirst_BFRockers_Rebuild_ | facebook | 1096.0 |   507.0 | 0.46 |    5.0 |
-+------------+--------------------------------------------------------------+----------+--------+---------+------+--------+
++----------+--------------------------------------------------------------+----------+--------+---------+------+--------+
+| creative |                           ad_name                            | channel  | spend  | revenue | roas | orders |
++----------+--------------------------------------------------------------+----------+--------+---------+------+--------+
+| Unmapped | JDealz_ShamelessSnacksLowSugarPlant-BasedGummySnacksBundle-B | facebook | 4563.0 |  1807.0 |  0.4 |   20.0 |
+| Unmapped | ShaneMacko_ShamelessSnacksLowSugarPlant-BasedGummySnacksBund | facebook | 1078.0 |   381.0 | 0.35 |    4.0 |
++----------+--------------------------------------------------------------+----------+--------+---------+------+--------+
 
 ### DATA: 10_hook_hold
 +------------+--------------------------------------------------------------+-----------+-----------+---------+
 |  creative  |                        ad_name_short                         | hook_rate | hold_rate |  spend  |
 +------------+--------------------------------------------------------------+-----------+-----------+---------+
-| SH-16975-3 | SH-16975-3_johnbshop0_cruva=7658068191888805134_BFRockersOff |      30.8 |       2.6 |  2091.0 |
-| Unmapped   | promocodepal_Product_20261031_trybe=2c53cf59                 |      26.9 |       2.2 | 46450.0 |
-| SH-21440-1 | SH-21440-1_SHA_META_VID_1080x1920_2026_S45_OG_RockersOffer_B |      21.5 |       2.1 |   519.0 |
-| SH-20948-5 | SH-20948-5_SHA_2026_S42_OG_40Bag_LizardMeme_Proven_Retro_Tom |      20.0 |       5.0 |  1299.0 |
-| SH-21236-4 | SH-21236-4_SHA_2026_S44_OG_LowCal_SugarQuitter_MOF_TwinsStat |      19.2 |       3.4 |  1062.0 |
+| SH-21577-3 | SH-21577-3_SHA_2026_S47_HT_Launch_CandySnob_HookRecuts-A_Sha |      61.6 |       7.2 |   772.0 |
+| SH-21599-2 | SH-21599-2_SHA_2026_S46_HT_LowCal_MIL_Unproven_UGC_NAS_TTM_T |      56.1 |       2.0 |   988.0 |
+| SH-21567-2 | SH-21567-2_SHA_2026_S47_HT_LTE_SnackDealer_NoRestock_Meme_To |      43.9 |      11.2 |  4775.0 |
+| SH-21567-1 | SH-21567-1_SHA_2026_S47_HT_LTE_SnackDealer_NoRestock_Meme_To |      42.3 |       6.4 |   744.0 |
+| SH-21560-2 | SH-21560-2_SHA_2026_S47_META_1080x1920_HT_Launch_CandySnob_T |      38.3 |       6.0 |   776.0 |
+| SH-21575-1 | SH-21575-1_SHA_2026_S47_HT_Launch_CandySnob_HookRecuts-A_Sha |      36.6 |       6.7 |  4504.0 |
+| SH-21576-1 | SH-21576-1_CL_SHA_OG_META_VID-1080x1350_IGN_CandySnob_Retro_ |      31.6 |       4.2 |   976.0 |
+| SH-21589-1 | SH-21589-1_SHA_2026_S47_HT_LTE_LizardMeme_Proven_Retro_Tom_L |      24.4 |       9.0 |   912.0 |
+| Unmapped   | promocodepal_Product_20261031_trybe=2c53cf59                 |      22.1 |       2.4 | 32268.0 |
+| SH-21595-5 | SH-21595-5_SHA_OG_META_VID-1080x1920_PAO_BrandNewCandy_Unpro |      19.5 |       1.4 |  1308.0 |
+| SH-21560-1 | SH-21560-1_SHA_2026_S47_META_1080x1920_HT_Launch_CandySnob_T |      16.6 |       5.4 |  1432.0 |
 +------------+--------------------------------------------------------------+-----------+-----------+---------+
 
 ### DATA: 11_fatigue
-+------------+--------------------------------------------------------------+------------+-----------+----------+----------------+
-|  creative  |                        ad_name_short                         | spend_last | ctr_prior | ctr_last | ctr_change_pct |
-+------------+--------------------------------------------------------------+------------+-----------+----------+----------------+
-| SH-21477-5 | SH-21477-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Ca |     5117.0 |      1.13 |     0.93 |          -17.8 |
-| SH-21434-3 | SH-21434-3_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_Of |     4390.0 |      1.48 |     1.03 |          -30.1 |
-| SH-18044-5 | SH-18044-5_SHA_OG_META_IMG-1080x1350_AYC_BundleKit_Retro_Ima |     3339.0 |      0.76 |     0.73 |           -4.8 |
-| SH-21421-1 | SH-21421-1_SHA_MIX_META_IMG-1080x1350_AYC_MOF_40BagHaul_NewR |     2329.0 |      1.05 |     0.95 |           -8.8 |
-| SH-21434-5 | SH-21434-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_HolidaySale_Of |     2023.0 |       0.9 |     0.66 |          -26.1 |
-| SH-21421-6 | SH-21421-6_SHA_MIX_META_IMG-1080x1080_AYC_MOF_40BagHaul_NewR |     1593.0 |      1.24 |     1.18 |           -4.9 |
-| SH-21478-1 | SH-21478-1_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Pr |     1467.0 |      0.89 |     0.63 |          -29.1 |
-| SH-20948-5 | SH-20948-5_SHA_2026_S42_OG_40Bag_LizardMeme_Proven_Retro_Tom |     1299.0 |      0.69 |     0.63 |           -8.8 |
-| SH-21479-3 | SH-21479-3_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_St |     1239.0 |       1.2 |     0.95 |          -20.5 |
-| SH-21463-5 | SH-21463-5_SHA_MIX_META_IMG-1080x1080_AYC_BOF_BlackFriday_Of |     1182.0 |       1.5 |     1.47 |           -2.2 |
-| SH-21236-4 | SH-21236-4_SHA_2026_S44_OG_LowCal_SugarQuitter_MOF_TwinsStat |     1062.0 |      1.48 |     1.42 |           -4.4 |
-+------------+--------------------------------------------------------------+------------+-----------+----------+----------------+
++----------+----------------------------------------------+------------+-----------+----------+----------------+
+| creative |                ad_name_short                 | spend_last | ctr_prior | ctr_last | ctr_change_pct |
++----------+----------------------------------------------+------------+-----------+----------+----------------+
+| Unmapped | promocodepal_Product_20261031_trybe=2c53cf59 |    32268.0 |      1.52 |     1.44 |           -4.8 |
++----------+----------------------------------------------+------------+-----------+----------+----------------+
 
 ### DATA: 12_concepts
 +-----------------+-------------+--------+---------+------+------------+--------+--------+------------+----------------+
 | clickup_project | top_variant | spend  | revenue | roas | margin_pct | cmroas | orders | variations | contrib_margin |
 +-----------------+-------------+--------+---------+------+------------+--------+--------+------------+----------------+
-| SH-21463        | SH-21463-5  | 1252.0 |  1063.0 | 0.85 |       62.5 |   0.53 |     12 |          6 |         -587.0 |
-| SH-21503        | SH-21503-2  | 1411.0 |  1255.0 | 0.89 |       60.5 |   0.54 |     13 |          6 |         -651.0 |
-| SH-20948        | SH-20948-5  | 1313.0 |   993.0 | 0.76 |       62.0 |   0.47 |      9 |          6 |         -698.0 |
-| SH-21437        | SH-21437-4  | 1096.0 |   587.0 | 0.54 |       60.7 |   0.33 |      9 |          7 |         -739.0 |
-| SH-21479        | SH-21479-3  | 1253.0 |   662.0 | 0.53 |       73.1 |   0.39 |      5 |          6 |         -768.0 |
-| SH-21236        | SH-21236-4  | 1289.0 |   560.0 | 0.43 |       62.3 |   0.27 |      7 |          5 |         -940.0 |
-| SH-21478        | SH-21478-1  | 1618.0 |   715.0 | 0.44 |       60.8 |   0.27 |      6 |          5 |        -1183.0 |
-| SH-16975        | SH-16975-3  | 2091.0 |  1302.0 | 0.62 |       66.0 |   0.41 |     18 |          2 |        -1231.0 |
-| SH-21481        | SH-21481-3  | 2855.0 |  2479.0 | 0.87 |       62.4 |   0.54 |     29 |          7 |        -1308.0 |
-| SH-18044        | SH-18044-5  | 3338.0 |  2374.0 | 0.71 |       63.3 |   0.45 |     27 |          1 |        -1835.0 |
-| SH-21421        | SH-21421-1  | 4857.0 |  4265.0 | 0.88 |       63.2 |   0.56 |     42 |         22 |        -2161.0 |
-| SH-21156        | SH-21156-2  | 7185.0 |  6895.0 | 0.96 |       62.7 |    0.6 |     68 |          7 |        -2861.0 |
-| SH-21477        | SH-21477-5  | 5145.0 |  3106.0 |  0.6 |       62.6 |   0.38 |     32 |          7 |        -3201.0 |
-| SH-21480        | SH-21480-4  | 9187.0 |  7520.0 | 0.82 |       62.6 |   0.51 |     96 |          7 |        -4481.0 |
-| SH-21434        | SH-21434-3  | 6703.0 |  2952.0 | 0.44 |       62.3 |   0.27 |     32 |         15 |        -4865.0 |
+| SH-21683        | SH-21683-3  | 5697.0 |  9973.0 | 1.75 |       60.4 |   1.06 |    134 |         10 |          326.0 |
+| SH-21563        | SH-21563-2  | 1411.0 |  2151.0 | 1.52 |       65.4 |    1.0 |     31 |         10 |           -5.0 |
+| SH-21575        | SH-21575-1  | 4515.0 |  6611.0 | 1.46 |       66.5 |   0.97 |     74 |          4 |         -121.0 |
+| SH-21589        | SH-21589-1  | 1081.0 |  1374.0 | 1.27 |       65.0 |   0.83 |     18 |         10 |         -188.0 |
+| SH-21565        | SH-21565-1  | 1270.0 |  1542.0 | 1.21 |       68.2 |   0.83 |     16 |         10 |         -218.0 |
+| SH-21682        | SH-21682-5  | 2825.0 |  3995.0 | 1.41 |       64.0 |   0.91 |     48 |          5 |         -268.0 |
+| SH-21706        | SH-21706-3  | 2241.0 |  3739.0 | 1.67 |       48.0 |    0.8 |     47 |          5 |         -445.0 |
+| SH-21690        | SH-21690-8  | 4832.0 |  8235.0 |  1.7 |       53.0 |    0.9 |     92 |          8 |         -463.0 |
+| SH-21705        | SH-21705-1  | 1330.0 |  1576.0 | 1.19 |       52.5 |   0.62 |     16 |          6 |         -502.0 |
+| SH-21481        | SH-21481-3  | 2494.0 |  2822.0 | 1.13 |       65.4 |   0.74 |     28 |          7 |         -648.0 |
+| SH-21707        | SH-21707-1  | 1991.0 |  2695.0 | 1.35 |       48.9 |   0.66 |     31 |          6 |         -672.0 |
+| SH-21651        | SH-21651-2  | 1551.0 |  1302.0 | 0.84 |       67.0 |   0.56 |     17 |         12 |         -679.0 |
+| SH-21595        | SH-21595-5  | 1629.0 |  1390.0 | 0.85 |       62.2 |   0.53 |     17 |         10 |         -764.0 |
+| SH-21560        | SH-21560-1  | 2281.0 |  2249.0 | 0.99 |       64.9 |   0.64 |     35 |          6 |         -822.0 |
+| SH-21477        | SH-21477-5  | 2517.0 |  2679.0 | 1.06 |       62.3 |   0.66 |     27 |         10 |         -849.0 |
 +-----------------+-------------+--------+---------+------+------------+--------+--------+------------+----------------+
 
 ### PREVIOUS DROPS (do not repeat task + iteration-type combos):
---- 2026-11-19.md
-🔁 **Iteration Suggestions — wk Nov 9–15** *(auto-generated)*
+--- 2026-12-01.md
+🔁 **Iteration Suggestions — wk Nov 23–29** *(auto-generated)*
 
 Reply "go <n>" (optionally with edits) to brief one. Nothing is created without your go.
 
 **VIDEO**
 
-**1. {{SH-21438-3}} (RockersOffer BOF) — CTA_VARIANT** 🟢
-Hook 56.5%, hold 22.0% at $949 — hook and body both earning; LENGTH_VARIANT briefed Nov 17. The offer close is the last untested variable before this scales. → Rewrite final CTA frame only; hook and body locked. Metric to beat: ROAS > 1.3 at $2k+.
+**1. SH-21567-2 (SnackDealer NoRestock) — HOOK_SWAP** 🟢
+$4,656 / ROAS 1.24 / 73 orders; hold 11.2% is the best in the mapped video set — the body earns for everyone who makes it through. Hook 43.9% is the only gate. → Swap hook only; body and close locked. Metric to beat: hook > 55%, ROAS > 1.3 at $6k+.
+[ClickUp](<https://app.clickup.com/t/868mwv6cy>) · [Air](<https://app.air.inc/a/b22e82a25/b/7fd93168-56e9-4184-bd58-2341c51b1f89/c/2c1c5a08-1f14-45d2-989f-374b60b19954>)
 
-**2. {{SH-21443-6}} (RockersOffer BOF) — LENGTH_VARIANT** 🟡
-Hold 9.7% at $733 — second-best hold in account; HOOK_SWAP briefed Nov 17. Brief a condensed cut in parallel while the hook test runs: the body earns for everyone who makes it through. → Condense to 15–20s around strongest proof moments; hook version locked separately. Metric to beat: hold > 9%, ROAS > 1.2 at $1.5k+.
+**2. SH-21575-1 (CandySnob top variant) — LENGTH_VARIANT** 🟢
+$4,421 / ROAS 1.47; concept CM ROAS 0.97 — one tighter cut from margin-positive. Hold 6.7% says the body earns; this is about trimming runtime cost, not content. → Condense to 15–20s around strongest proof moments; hook locked. Metric to beat: CM ROAS > 1.0 at $5k+.
+[ClickUp](<https://app.clickup.com/t/868mww0gj>) · [Air](<https://app.air.inc/a/b74ed0b87/b/a78c3ee4-25f6-4722-9637-aaa65d159e84/c/2393d71d-a83e-4752-95d0-9756da825140>)
 
-**3. {{SH-21466-5}} (WaitDidNotExpect BOF) — INTRO_SWAP** 🟡
-ROAS 1.2 in top-10; hook 48.5% strong open, hold collapses to 6.6% — the bridge is where the room exits. No prior iterations on any axis. → Replace 4–7s bridge only; hook and body locked. Metric to beat: hold > 12%, ROAS > 1.3 at $1.5k+.
+**3. SH-21577-3 (CandySnob v3) — INTRO_SWAP** 🟡
+Hook 61.6% is the highest in the mapped set at $772 spend; hold collapses to 7.2% — the bridge exits the room right after the open. → Replace bridge only; hook locked. Metric to beat: hold > 12% at $2k+.
+[ClickUp](<https://app.clickup.com/t/868mwwdxw>) · [Air](<https://app.air.inc/a/bac460370/b/ea65c8b4-4858-48b3-8cef-94c663d4c30b/c/142c116a-d373-4f4e-9854-f043f9acc0cc>)
 
 **IMAGE**
 
-**4. {{SH-21434-3}} (HolidaySale BOF) — headline variants** 🟢
-ROAS 1.23, 90 orders, $6,268 — biggest image winner not yet iterated. CTR -5.4% early signal; test headline axis before the BF window closes. → 3 headlines; visual locked. Metric to beat: ROAS > 1.3 at $7k+.
+**4. SH-21683-3 (IngredientPanel) — headline variants** 🟢
+$5,688 / ROAS 1.75 / CM ROAS 1.06 — the only profitable concept in account this week, untouched across all drops. → 3 headlines; visual locked. Metric to beat: ROAS > 1.8 at $7k+.
+[ClickUp](<https://app.clickup.com/t/868my6zye>) · [Air](<https://app.air.inc/b/113f6a42-7648-4e90-aca0-3fd9b5f6635e/c/9ac5e4c5-54f5-481c-8a6e-116c7e06475b>)
 
-**5. {{SH-21421-1}} (40BagHaul 1350 format) — scale + variants** 🟢
-ROAS 1.45 at $613 — second-best ROAS in account this week on a 1:35:1 format sibling; {{SH-21421-6}} (1:1) got visual refresh Nov 17. The taller format outperforms; underfunded. → Scale + 2–3 variants; test 1350 as primary format. Metric to beat: ROAS > 1.4 at $2k+.
+**5. SH-21690-8 (GIF buy-gift-keep) — visual refresh** 🟢
+$4,829 / ROAS 1.71 / 8 variations run; concept bleeds −$463 CM despite the top variant's 1.71 — siblings drag. Visual refresh gives the earning device more runway. → New visual arrangement; copy locked. Metric to beat: ROAS > 1.7 at $5k+.
+[ClickUp](<https://app.clickup.com/t/868myap72>) · [Air](<https://app.air.inc/a/bd485f709/b/0869a32f-1bea-42f2-8635-966c5984ad6d/c/b183a0f2-bb81-4754-8a5c-823916876ed5>)
 
-**6. {{SH-16814-1}} (GLP Retro) — headline variants** 🟢
-ROAS 1.31 at $793; visual refresh briefed Nov 12. Headline axis never touched on this variant — SH-16814-2 got headlines Nov 10, this one is clean. → 3 headlines; visual locked. Metric to beat: ROAS > 1.4 at $1.5k+.
+**6. SH-21565-1 (HaulMeme Retro) — scale + variants** 🟢
+ROAS 1.90 at $603 — highest in account this week; 10 sibling variations drag concept to CM ROAS 0.83. The top variant earns. → Scale test + 2–3 fresh variants on the winning formula. Metric to beat: ROAS > 1.7 at $2k+.
+[ClickUp](<https://app.clickup.com/t/868mwrycv>) · [Air](<https://app.air.inc/a/b71525d65/b/5226753a-778d-4386-9a82-ea3b58d8bd87/c/a63b9c7b-d19d-4d4d-b858-0e12d3065ee4>)
 
-**7. {{SH-21477-5}} (BlackFriday Candy) — headline variants** 🟡
-ROAS 1.15 at $2,308, 26 orders; no prior iterations. BF window still live — test headline axis before spend shifts off. → 3 headlines; visual locked. Metric to beat: ROAS > 1.2 at $3k+.
+**7. SH-21693-8 (GIF buy-get-reveal) — headline variants** 🟡
+$4,818 / ROAS 1.53 / 89 orders; strong spend and no prior iterations in any drop — test headline axis before contribution slides. → 3 headlines; visual locked. Metric to beat: ROAS > 1.6 at $5k+.
+[ClickUp](<https://app.clickup.com/t/868myap7e>) · [Air](<https://app.air.inc/a/b4d338752/b/8269e7ce-1b6d-416a-a9c8-e14959f333a3/c/cadf0de2-526a-4b25-80d5-d10da7961d3e>)
 
-**8. {{SH-21434-5}} (HolidaySale variant) — visual refresh** 🟡
-ROAS 1.2 at $1,488; CTR -41.3% — sharpest CTR collapse in the image set this week. Visual is the lever on a still-converting asset. → New visual; headline locked. Metric to beat: CTR stabilizes, ROAS > 1.2 at $2k+.
+**8. SH-21682-5 (HolidaySale Sticker) — layout variant** 🟡
+ROAS 1.49 / $2,314; holiday window still live, 5 variations exist and fresh on all axes. → New arrangement; copy locked. Metric to beat: ROAS > 1.6 at $3k+.
+[ClickUp](<https://app.clickup.com/t/868my6c9e>) · [Air](<https://app.air.inc/a/b1c7554a0/b/08f9cebb-45dc-4710-b93d-7215c376e9d2/c/f9ad1b91-63bd-45d8-9626-3afc108db54e>)
 
-**Watchlist ⚠️:** {{SH-16975-3}} — $22,388 at ROAS 0.57, four consecutive watchlist entries, no margin path; pause call overdue. SH-1302 — zero revenue at $1,766 this week, flagged for immediate pause Nov 17; confirm it's stopped.--- 2026-11-17.md
-🔁 **Iteration Suggestions — wk Nov 9–15** *(auto-generated)*
+**Watchlist ⚠️:** [SH-21585-2](<https://app.clickup.com/t/868mx50t0>) ([Air](<https://app.air.inc/a/b14539888/b/50ad70e8-fab8-4f17-be67-1b3b7b5415ed/c/3e5b31de-e3b6-409c-8aa5-f577c35f0c48>)) — $9,149 at ROAS 0.64, account's largest spender bleeding (CPA $111); iterate-vs-kill call overdue. [SH-21480-4](<https://app.clickup.com/t/868muvt9a>) ([Air](<https://app.air.inc/a/bd4c30fdb/b/5c80b6bb-2915-4628-a7ba-fb01c505fd4b/c/d4478cfd-a7e1-4a23-84fd-5c1dcf4c3c1e>)) — $7,574 at ROAS 0.81; layout variant briefed Nov 26 — if no uplift after test, pause.--- 2026-11-26.md
+🔁 **Iteration Suggestions — wk Nov 16–22** *(auto-generated)*
 
 Reply "go <n>" (optionally with edits) to brief one. Nothing is created without your go.
 
 **VIDEO**
 
-**1. {{SH-21438-3}} (RockersOffer BOF) — LENGTH_VARIANT** 🟢
-Hook 56.5%, hold 22.0% at $949 — best hold in the account by a wide margin; the body earns for nearly everyone who makes it through. Low spend is the only constraint on this asset. → Condense to 15–20s around the strongest proof moments; hook and offer close locked. Metric to beat: hold > 22%, ROAS > 1.3 at $2k+.
+**1. {{SH-21236-4}} (SugarQuitter MOF) — HOOK_SWAP** 🟡
+Hook 19.2%, hold 3.4% at $1,062 — fresh on all axes, no prior iterations in any drop. Hold confirms the body converts; hook is the only gate. → New hook only; body and close locked. Metric to beat: hook > 35%, ROAS > 0.65 at $2k+.
 
-**2. {{SH-21443-6}} (RockersOffer BOF) — HOOK_SWAP** 🟢
-Hold 9.7% is second-best in the mapped set at $733; hook 33.7% is the only gate blocking a larger audience from an already-converting body. No prior iterations on any axis. → New hook only; body locked. Metric to beat: hook > 50%, ROAS > 1.2 at $1.5k+.
+**2. {{SH-20948-5}} (LizardMeme Retro) — LENGTH_VARIANT** 🟢
+ROAS 1.05, hold 5.0% — best hold in the mapped set. HOOK_SWAP is in queue; run this in parallel: condense to 15–20s around the proof block to match the strong retention signal. → Tight cut; hook and body unchanged. Metric to beat: hold > 5%, ROAS > 1.1 at $2k+.
 
-**3. {{SH-21442-1}} (GetRockersNow CTA) — HOOK_SWAP** 🟡
-$2,596 at ROAS 0.89 — near breakeven. Hold 6.4% confirms the body converts; hook 30.2% is the ceiling keeping it underwater. → New hook only; body and CTA locked. Metric to beat: hook > 45%, ROAS > 1.1 at $2k+.
-
-**4. SH-6084 (Ozempic) — BODY_EDIT** 🟡
-Hook 58.5% best open rate in account; hold 0.5% at $813 — INTRO_SWAP briefed Nov 12 handles the bridge. Body is the parallel gate that fires once the bridge is solved. → Restructure proof block after bridge; hook locked. Metric to beat: hold > 4%, ROAS > 1.0 at $1.5k+.
+**3. {{SH-16975-3}} (BFRockers johnbshop) — BODY_EDIT** 🟡
+INTRO_SWAP briefed in last drop. Hook 30.8% holds; hold collapses to 2.6% at $2,091 — body exits after the bridge. → Restructure proof block post-bridge; hook and intro locked. Metric to beat: hold > 7%, ROAS > 0.85 at $2k+.
 
 **IMAGE**
 
-**5. {{SH-21479-3}} (BlackFriday Starter) — headline variants** 🟢
-ROAS 1.72, 41 orders, $2,284 — best ROAS in account this week. Concept CM ROAS 0.97, nearly profitable; fresh on all axes. → 3 headline tests; visual locked. Metric to beat: ROAS > 1.8 at $3k+.
+**4. {{SH-21480-4}} (BlackFriday Offer) — layout variant** 🟢
+Top spender $9,156, ROAS 0.82. Visual refresh + headline variants both briefed on prior iterations — layout is the remaining clean axis before the BF window closes. → New arrangement; copy locked. Metric to beat: ROAS > 0.9 at $10k+.
 
-**6. {{SH-21480-4}} (BlackFriday Offer) — headline variants** 🟢
-Biggest image spender at $13,474, ROAS 1.18, 187 orders. No fatigue signal yet — test headline axis before the BF window closes. → 3 headlines; visual locked. Metric to beat: ROAS > 1.3 at $15k+.
+**5. {{SH-21156-2}} (SnackDealer BF Rockers) — headline variants** 🟢
+ROAS 0.99, CM ROAS 0.60 — best margin asset in account. Visual refresh queued from last drop; headlines are the next clean axis. → 3 headlines; visual locked. Metric to beat: ROAS > 1.0 at $7k+.
 
-**7. {{SH-21421-6}} (40BagHaul NewRelease) — visual refresh** 🟢
-ROAS 1.41 winner; CTR dropped -41.6% week-over-week — sharpest fatigue on a live winner. Nine variations exist and headlines are saturated; visual is the clean lever. → New product arrangement or lifestyle scene; headline locked. Metric to beat: CTR stabilizes, ROAS > 1.4 at $2k+.
+**6. {{SH-21463-5}} (BlackFriday Offer) — headline variants** 🟢
+ROAS 0.85 at $1,182, top-10 by ROAS, CTR barely -2.2%. Fresh on all axes across all drops. → 3 headlines; visual locked. Metric to beat: ROAS > 1.0 at $2k+.
 
-**8. {{SH-19131-7}} (MB BundleKit) — layout variant** 🟡
-ROAS 1.26 at $1,521; headline and visual both iterated in Nov 10/12 drops. Layout is the last clean axis on a proven Mini Bites winner. → One layout treatment; headline and visual locked. Metric to beat: ROAS > 1.3 at $2k+.
+**7. {{SH-21421-1}} (40BagHaul 1350) — visual refresh** 🟡
+ROAS 0.93 at $4,857 concept spend, CTR -8.8% week-over-week. Scale+variants was prior data week — visual is the remaining clean axis. → New product arrangement; headline locked. Metric to beat: CTR stabilizes, ROAS > 1.0 at $5k+.
 
-**Watchlist ⚠️:** {{SH-16975-3}} — $22,388 at ROAS 0.57, CTR -13.3%; three consecutive watchlist appearances with no margin path, pause call overdue. SH-1302 — $1,766 at ROAS 0.0 (zero revenue this week); no levers left, pause immediately.--- 2026-11-12.md
-🔁 **Iteration Suggestions — wk Nov 2–8** *(auto-generated)*
+**Watchlist ⚠️:** {{SH-21434-3}} concept at ROAS 0.44 on $6,703 spend, CTR -30.1% — cluster still bleeding, pause call two flags overdue. {{SH-21477-5}} PROMOTE version ROAS 0.19 at $1,897 — kill the boost; organic version also fatiguing at -17.8% CTR.--- 2026-11-24.md
+🔁 **Iteration Suggestions — wk Nov 16–22** *(auto-generated)*
 
 Reply "go <n>" (optionally with edits) to brief one. Nothing is created without your go.
 
 **VIDEO**
 
-**1. [SH-6084](https://app.clickup.com/t/868gc52wp) (Ozempic) — INTRO_SWAP** 🟢
-Hook 55.2%, hold 0.6% at $768 — same failure profile as SH-5694, clean on all axes for this data week. The bridge is the only gate. → Replace 5–8s bridge; hook and body locked. Metric to beat: hold > 4%, ROAS > 1.0 at $1.5k+.
+**1. {{SH-20948-5}} (LizardMeme Retro) — HOOK_SWAP** 🟢
+Hold 5.0% is best in the mapped set; ROAS 1.05 tops the mapped ROAS table at $523 — the body earns for everyone who makes it through. Hook 20% is the only gate. → New hook; body and close locked. Metric to beat: hook > 35%, ROAS > 1.1 at $2k+.
 
-**2. [SH-16478](https://app.clickup.com/t/868k5fyrk) (5NewFlavors RebelMotion) — LENGTH_VARIANT** 🟢
-Hold 6.4% — best in account; the body earns for everyone who makes it through. HOOK_SWAP briefed Nov-10. → Condense to 15–20s around strongest proof moments; hook locked, offer close intact. Parallel axis while the hook swap cooks. Metric to beat: hold > 6%, ROAS > 1.2 at $1.5k+.
+**2. {{SH-21440-1}} (RockersOffer BOF) — HOOK_SWAP** 🟡
+Hook 21.5%, hold 2.1% at $519 — both gates low, hook is first; fresh on all axes. → New hook; body locked. Metric to beat: hook > 40%, hold > 5% at $1k+.
 
-**3. [SH-12937](https://app.clickup.com/t/868hqgc9m) (Packing Warehouse) — BODY_EDIT** 🟡
-ROAS 1.53 winner; HOOK_SWAP briefed Nov-10. Hold 1.6% is the next gate — once the hook lifts, the body determines scale. → Restructure proof block; hook and close locked. Metric to beat: hold > 4%, ROAS > 1.6.
-
-**4. [SH-5694](https://app.clickup.com/t/868g94j5h) (QVC NewEdit) — BODY_EDIT** 🟡
-Hook 58.2% best in account; INTRO_SWAP briefed Nov-10 for the bridge. If the bridge swap alone doesn't recover hold from 0.7%, the body is next — brief in parallel to avoid a wasted week. → Restructure body after bridge; hook locked. Metric to beat: hold > 4%, ROAS > 1.0.
+**3. {{SH-16975-3}} (BFRockers johnbshop) — INTRO_SWAP** 🟡
+Hook 30.8%; hold collapses to 2.6% at $2,091 — the bridge exits the room. Last-call iteration before a pause decision. → Replace bridge only; hook locked. Metric to beat: hold > 7%, ROAS > 0.85 at $2k+.
 
 **IMAGE**
 
-**5. {{SH-16814-1}} (GLP Retro) — visual refresh** 🟢
-Concept CM ROAS 0.84 — best margin concept in account. Headline variants briefed on {{SH-16814-2}} Nov-10; visual is the next clean axis. → New product arrangement or lifestyle scene; headline locked. Metric to beat: ROAS > 1.5 at $1.5k+.
+**4. {{SH-21480-4}} (BlackFriday Offer) — visual refresh** 🟢
+Top spender at $9,156, ROAS 0.82. Headlines briefed Nov 17 — visual is the next clean axis before the BF window closes. → New product or scene arrangement; headline locked. Metric to beat: ROAS > 0.9 at $10k+.
 
-**6. {{SH-19131-7}} (MB BundleKit) — visual refresh** 🟢
-ROAS 1.58 at $869; headline variants briefed Nov-10. Fresh Mini Bites winner, visual axis untouched. → New product arrangement or lifestyle scene; headline locked. Metric to beat: ROAS > 1.5 at $1.5k+.
+**5. {{SH-21156-2}} (SnackDealer BF Rockers) — visual refresh** 🟢
+ROAS 0.99 at $6,237; best CM ROAS in account (0.60). Headlines briefed Nov 12 — visual is the last clean axis on the account's highest-margin asset. → New visual; headline locked. Metric to beat: ROAS > 1.0 at $7k+.
 
-**7. {{SH-21156-2}} (BOF OfferFirst) — headline variants** 🟡
-ROAS 1.09 at $636; fresh on all axes. BOF signal worth one headline test before it fades at this spend level. → 3 headlines; visual locked. Metric to beat: ROAS > 1.3 at $1k+.
+**6. {{SH-21503-2}} (BlackFriday OG Offer) — headline variants** 🟢
+ROAS 0.88 at $908, CM ROAS 0.54, fresh on all axes. Best margin path among untouched image assets this week. → 3 headlines; visual locked. Metric to beat: ROAS > 1.0 at $2k+.
 
-**8. {{SH-18046-11}} (Top20 LifetimeWinner) — layout variant** 🟡
-CTR -26.7% — sharpest fatigue in the image set; ROAS 1.03 still above water at $1,610. Layout is the last clean lever before a pause call. → One layout treatment; visual and headline locked. Metric to beat: CTR stabilizes, ROAS > 1.1.
+**7. {{SH-18044-5}} (BundleKit Retro) — headline variants** 🟡
+$3,338 at ROAS 0.71; only 1 variation ever. CTR -4.8% adds mild urgency. → 3 headlines; visual locked. Metric to beat: ROAS > 0.85 at $4k+.
 
-**Watchlist ⚠️:** {{SH-16975-3}} — $14,404 at ROAS 0.78, CM ROAS 0.51, CTR -15.1%; kill decision flagged across multiple drops, still open — needs a pause or budget-pull this week. {{SH-20948-5}} — CTR -22.7%, CM ROAS 0.47 at $4,235; two iterations complete with no margin recovery — pause call overdue.
+**8. {{SH-21481-3}} (BlackFriday Offer) — headline variants** 🟡
+$2,381 at ROAS 0.67, CM ROAS 0.54, fresh on the headline axis across 7 variations. → 3 headlines; visual locked. Metric to beat: ROAS > 0.85 at $3k+.
+
+**Watchlist ⚠️:** {{SH-21434-3}} — concept $6,703 at ROAS 0.44, CTR -30.1%; full cluster is losing, pause call overdue. {{SH-21477-5}} PROMOTE version — ROAS 0.19 at $1,897; kill the boost, organic version also sliding at -17.8% CTR.

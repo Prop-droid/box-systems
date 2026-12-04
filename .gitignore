@@ -100,3 +100,7 @@ creative-bot/sessions.json
 # scratch + local secrets (SearXNG secret_key lives in the settings file)
 tmp/
 vane/searxng-settings.yml
+
+# iteration-suggestions runtime (creative images + post plan)
+iteration-suggestions/_media/
+iteration-suggestions/_post_plan.json
