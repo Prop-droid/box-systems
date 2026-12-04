@@ -38,6 +38,6 @@ probe() {
 
 probe cron-status   /api/cron-status
 probe report-latest /api/report/latest
-probe research      /api/research/insights
+probe research      /api/research/today
 probe winners       /api/winners
 probe swipe-atria   /api/swipe/atria

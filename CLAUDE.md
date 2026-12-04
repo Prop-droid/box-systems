@@ -50,6 +50,12 @@ command to prove a change works before the timer fires.
   Schedule: daily 08:30 (enabled 2026-07-05). Entry: `run_sentinel.sh` →
   `fatigue_sentinel.py`. Dry run: `./run_sentinel.sh --dry-run` (prints pushes,
   sends one real `[TEST]` min-priority push as delivery proof).
+- **creator-intel/** — daily 03:15 (`creator-intel.timer`) Cruva REST pull of the 50 best-selling
+  TikTok Shop creator videos posted in the last 30 days. Entry: `ingest_cruva.py` (stdlib only,
+  key `~/.config/cruva/key`). Writes `cruva-videos-<date>.json` to
+  `~/brain/projects/2026-12/creator-intel` (CCC env `CREATOR_INTEL_DIR`; loader
+  `lib/creatorIntel.ts` → Intel "Ready to brief"). Empty pull = exit 2, nothing written.
+  Smoke: `CREATOR_INTEL_DIR=/tmp/ci python3 ingest_cruva.py`. Trybe is not wired yet.
 - **atria-weekly/** — weekly FULL followed-brands Atria swipe pull + headless-claude
   NEW-ads diff (deterministic python diff as fallback). Complementary to the daily
   brand-filtered research-monitor. Schedule: Mon 07:30 (enabled 2026-07-05).
@@ -65,6 +71,18 @@ command to prove a change works before the timer fires.
 - **viral-trend-tracker/trend_gap.py** — Mon 10:30 (`trend-gap.timer`): joins
   VTT digests 7-28d old against ClickUp tasks created since; unbriefed trends
   → #creative with a "go <term>" gate. Dry run: `GAP_DRY=1 python3 trend_gap.py`.
+- **viral-trend-tracker/ingest_outliers.py** — Monday lane inside `vtt-ingest`
+  (`run_all.sh`, last, 30 min limit): post-level outliers, not term heat. YouTube
+  via yt-dlp ($0): post views / median of the creator's latest 30 uploads. TikTok
+  via Apify `xmolodtsov/tiktok-search-scraper` (2 runs, ~$0.06; actor free plan =
+  100 results per run, 20 runs per month): views / followers; skipped when the
+  Apify month is over $4. Keeps >= 3x, <= 90 days old, one post per creator.
+  Writes `$VTT_DIR/outliers/<platform>-<date>.jsonl` (a SUBFOLDER on purpose: CCC
+  `lib/vttServer.ts` reads every `<a>-<b>-<date>.jsonl` in `$VTT_DIR` as a heat
+  lane). `run_digest.sh` appends `--digest-block` (top 5) to the Monday digest;
+  its bullets must not start with bold or `trend_gap.py` reads them as trends.
+  Dry run: `python3 ingest_outliers.py --dry-run --only=youtube` (~10 min; a
+  TikTok dry run still spends the 2 Apify runs).
 
 ### Research agent
 
@@ -99,8 +117,11 @@ command to prove a change works before the timer fires.
   2026-08-31 as the performance→iteration loop; the old ClickUp "Tomas Pod"
   target + END_DATE self-disable are gone). Tomas green-lights with "go <n>";
   Creative Lead bot briefs it behind its ask-first gate; verdict-miner records
-  the decision. Entry: `run.sh`.
-  Dry run: `DRY_RUN=1 bash run.sh` (drafts, resolves links, does not post).
+  the decision. Entry: `run.sh`. `enrich.py` resolves each `{{SH-12345-N}}` ref
+  to the ClickUp task, the Air file (task `✨ File Link` board → asset named
+  `SH-12345-N_*`) and its image/thumbnail; `post_drop.py` posts one message per
+  suggestion with the image attached (2026-12-01). An unresolved ref posts as text.
+  Dry run: `DRY_RUN=1 bash run.sh` (drafts, resolves links + images, does not post).
 - **agents/** — weekly (Sun 05:30: transcript janitor, memory-hygiene, skill-garden,
   retro) and monthly (1st 06:00: consolidation, token-audit) maintenance agents.
   Prompts in `prompts/<name>.md`, reports in `reports/<name>/YYYY-MM-DD.md`.
