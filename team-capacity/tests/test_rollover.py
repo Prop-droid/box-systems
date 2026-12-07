@@ -3,7 +3,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import weeks as W, rollover as RO
-TZ = ZoneInfo("Europe/Vilnius"); H = 3600000
+TZ = ZoneInfo("Europe/Vilnius"); LA = ZoneInfo("America/Los_Angeles"); H = 3600000
+RO._OWNER_TZ = TZ  # no network in tests; OwnerZone swaps it
 def at(*a, tz=TZ): return W.ms(datetime(*a, tzinfo=tz))
 MON = at(2026, 11, 9)
 def task(tid, status="in progress", due=None, est_h=8, who=81523936):
@@ -23,6 +24,19 @@ class Shift(unittest.TestCase):
     def test_date_only_from_manila_keeps_the_setters_day(self):  # Fri 04:00 Manila = Thu 22:00 Vilnius
         mon = at(2026, 11, 23)
         self.assertEqual(RO.shift_due(at(2026, 11, 20, 4, tz=ZoneInfo("Asia/Manila")), mon), at(2026, 11, 27, 4))
+class OwnerZone(unittest.TestCase):  # 2026-12-07: profile zone = Los Angeles, 04:00 Vilnius writes landed one day early
+    def setUp(self): RO._OWNER_TZ = LA
+    def tearDown(self): RO._OWNER_TZ = TZ
+    def test_date_only_write_is_0400_in_the_owner_zone(self):
+        mon = at(2026, 12, 7)
+        self.assertEqual(RO.shift_due(at(2026, 12, 4, 4), mon), at(2026, 12, 11, 4, tz=LA))
+        self.assertEqual(RO.day_ms(W.from_ms(mon).date()), at(2026, 12, 7, 4, tz=LA))
+    def test_owner_zone_value_is_date_only_and_keeps_its_day(self):  # SH-21747: Fri 04:00 LA = Fri 14:00 Vilnius
+        due = at(2026, 12, 4, 4, tz=LA)
+        self.assertTrue(RO.date_only(due)); self.assertEqual(RO.shift_due(due, at(2026, 12, 7)), at(2026, 12, 11, 4, tz=LA))
+    def test_plan_start_is_monday_in_the_owner_zone(self):
+        r = RO.plan([task("a", due=at(2026, 12, 4, 4))], {}, {}, at(2026, 12, 7), at(2026, 12, 7))[0]
+        self.assertEqual(r["start_new"], at(2026, 12, 7, 4, tz=LA)); self.assertTrue(r["date_only"])
 class Plan(unittest.TestCase):
     def run_plan(self, tasks, ivs, cuts=None): return {r["id"]: r for r in RO.plan(tasks, ivs, cuts or {}, MON, MON)}
     def test_estimate_minus_tracked(self):

@@ -4,7 +4,7 @@ unfinished tasks to this week; change time estimate minus the time tracked last 
 
 Unfinished = pool task in to do / in progress / needs fixing / cs review with a due date before the target Monday.
 - due date -> same weekday in the target week (Sat/Sun -> Friday). Timed: keeps the Vilnius wall time. Date-only: stays
-  date-only, written as 04:00 Vilnius (see shift_due).
+  date-only, written as 04:00 in the token owner's ClickUp profile zone (see owner_tz, shift_due).
 - start date -> the target Monday, date-only (Tomas 2026-11-23: "also move task start dates to Monday").
 - native time estimate -> estimate minus the time tracked since this task's last cut. First cut = everything tracked
   to date (no earlier week was ever subtracted). Floored at MIN_EST_H so an estimate never blanks (blank trips the
@@ -28,8 +28,20 @@ MIN_EST_H = 1.0
 MIN_CUT_MIN = 5
 H = 3.6e6
 LEDGER = os.path.join(C.LEDGER_DIR, "rollover.jsonl")
-# ClickUp stores a date-only due date as 04:00 in the setter's timezone (team: LT, TR, AR, CO, PH)
-SETTER_TZS = [ZoneInfo(z) for z in ("Europe/Vilnius", "Europe/Istanbul", "America/Argentina/Buenos_Aires", "America/Bogota", "Asia/Manila")]
+# ClickUp stores a date-only due date as 04:00 in the setter's timezone (team: LT, TR, AR, CO, PH; US = Tomas's
+# profile from about 2026-11-30)
+SETTER_TZS = [ZoneInfo(z) for z in ("Europe/Vilnius", "Europe/Istanbul", "America/Argentina/Buenos_Aires", "America/Bogota", "Asia/Manila",
+                                    "America/Los_Angeles")]
+_OWNER_TZ = None
+
+def owner_tz():
+    """Profile zone of the token owner, read from ClickUp /user. A date-only write is stored at 04:00 of the calendar
+    day the value has in THIS zone. 2026-12-07: the profile was America/Los_Angeles while this file wrote 04:00 Vilnius
+    (= 18:00 the day before in Los Angeles), so all 16 rolled tasks landed one day early. No fallback: if /user fails,
+    the run fails before any write."""
+    global _OWNER_TZ
+    if _OWNER_TZ is None: _OWNER_TZ = ZoneInfo(CU.req("GET", "/user")["user"]["timezone"])
+    return _OWNER_TZ
 
 def cuts(path=LEDGER):
     """{task_id: [cut, ...]} in file order."""
@@ -47,19 +59,19 @@ def orig_estimates(path=LEDGER):
 
 def setter_tz(due_ms):
     """Zone where the value reads 04:00:00 = the setter's zone of a date-only date; None = a timed date."""
-    return next((z for z in SETTER_TZS if datetime.fromtimestamp(due_ms / 1000, z).strftime("%H:%M:%S") == "04:00:00"), None)
+    return next((z for z in [owner_tz()] + SETTER_TZS if datetime.fromtimestamp(due_ms / 1000, z).strftime("%H:%M:%S") == "04:00:00"), None)
 
 def date_only(due_ms):
     return setter_tz(due_ms) is not None
 
 def day_ms(d):
-    """A date-only value the way ClickUp stores it for writes with Tomas's token: 04:00 Vilnius."""
-    return W.ms(datetime.combine(d, dtime(4, 0), W.TZ))
+    """A date-only value the way ClickUp stores it for writes with Tomas's token: 04:00 in his profile zone."""
+    return W.ms(datetime.combine(d, dtime(4, 0), owner_tz()))
 
 def shift_due(due_ms, target_mon_ms):
     """Same weekday in the target week; Sat/Sun -> Friday. Timed: keeps the Vilnius wall time. Date-only: the setter's
-    calendar day at 04:00 Vilnius. Writing the setter's own 04:00 (Istanbul = 03:00 Vilnius) came back from ClickUp
-    1h later and failed the read-back (2026-11-23, SH-21163 + SH-19385)."""
+    calendar day at 04:00 in the token owner's zone. Writing the setter's own 04:00 (Istanbul = 03:00 Vilnius) came
+    back from ClickUp 1h later and failed the read-back (2026-11-23, SH-21163 + SH-19385)."""
     z = setter_tz(due_ms); mon = W.from_ms(target_mon_ms)
     d = datetime.fromtimestamp(due_ms / 1000, z or W.TZ)
     day = (mon + timedelta(days=min(d.weekday(), 4))).date()
