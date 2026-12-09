@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Self-improve pending -- 2026-12-01</title><style>
+<title>Self-improve pending -- 2026-12-08</title><style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#c9d1d9;
  --mut:#8b949e;--acc:#58a6ff;--ok:#3fb950}
 *{box-sizing:border-box}
@@ -28,20 +28,20 @@ code{background:#0d1117;border:1px solid var(--line);padding:.1em .35em;border-r
  border:1px solid var(--line);border-radius:8px;padding:10px}
 button{font:600 14px inherit;background:var(--ok);color:#04130a;border:0;border-radius:8px;padding:10px 14px}
 </style></head><body><div class="wrap">
-<h1>Self-improve pending -- 2026-12-01</h1>
+<h1>Self-improve pending -- 2026-12-08</h1>
 <div class="sub">Tick items, copy the line, paste it in Discord #dev. Source: ~/systems/self-improve/pending.md</div>
 <div class="md"><p>Apply protocol: reply in Discord #dev with "self-improve: apply P2, P4" (or "skip P3").
 The dispatched session reads this file, applies exactly the named items (baseline
 commit first when touching ~/systems or skills), moves them to applied.md, and
 replies with proof.</p>
-<p>All ten handled 2026-12-01 (see applied.md): P1, P2, P3, P4, P8, P9 applied; P5, P6, P7, P10 closed with no change. Nothing open.</p>
+<p>All ten handled 2026-12-09 (see applied.md): P1, P3, P5, P6, P7, P9 applied; P4 half applied (symlink removed, hide list was already done); P2, P8 already satisfied; P10 reported, no archive move. Nothing open.</p>
 <h2>Routed to creative-feedback gate</h2>
 <ul>
-<li><strong>prop_a3f92b1c</strong> (task-lessons): shameless-script skill must load full standing Shameless ruleset at run start; 8 violations across brand positioning, hook style, visual directions, character initials, language bans -- proposed as gbrain page <code>lessons/shameless-script/canon-rule-violations</code></li>
-<li><strong>Proposal 1</strong> (creative-feedback 2026-12-01): Shameless scripts edited to replace vague content with concrete specifics (accurate flavor count, named OG six, visceral single-quote social proof) -- proposed as <code>feedback_shameless_script_specificity.md</code></li>
+<li>Shameless hooks must be broad universal attention-grabbers with no product mention; scripts lead taste/low-cal, not fiber (task-lessons prop_a3f7c891): changes shameless-script copy rules</li>
+<li>Shameless scripts and WL copy: specific named product and creator-voice beats generic framing (creative-feedback proposal 1, prop_a3f2c8e1): changes shameless-script/WL copy rules</li>
 </ul>
-<hr />
-<p>Cut 4 low-leverage items (see source reports): qBittorrent cert file body verify, Reddit cookie expiry timer setup, Created.AI recipe file merge, SessionStart cap direction clarification.</p></div></div>
+<p>Cut 4 low-leverage items (see source reports): camofox_setup.md stale launchd description (memory-hygiene/retro); retro-pipeline skill (skill-garden); TikTok outlier lane Dec 7 verification pass (retro, action date passed); TV PC/mini-itx auto-memory pointer (consolidation 2026-12-01)</p>
+<p>Dropped 9 already-handled items: Digest recycling fixed (retro 2026-12-06, confirmed resolved 2026-12-01); CLAUDE.md growth audit (2026-12-01 P4: trimmed to 9,475 chars); SessionStart cap direction (2026-11-24 P1: intentionally not applied); skillOverrides prune (2026-12-01 P5: already satisfied at 57 keys); CLAUDE.md 10 KB size gate (now under cap at 9,475); gbrain stale hermes/telegram/perplexity pages (2026-12-01 P2: applied); script defaults duplication (consolidation, auto-memory is correct home by design); SHA weekly report pointer lag (consolidation, auto-memory pointer by design); Discord bots compiler KB detail gap (consolidation, design intent)</p></div></div>
 <div class="bar"><div class="in"><input id="cmd" readonly placeholder="tick proposals to build the reply">
 <button id="cp">Copy</button></div></div><script>
 const boxes=[...document.querySelectorAll('input[data-p]')],cmd=document.getElementById('cmd');

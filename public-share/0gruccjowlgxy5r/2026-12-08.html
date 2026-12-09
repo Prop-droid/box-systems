@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-improve pending -- 2026-12-08</title><style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#c9d1d9;
+ --mut:#8b949e;--acc:#58a6ff;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 140px}
+h1{font-size:1.5em;margin:.2em 0 .1em}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+h2{font-size:1.15em;margin:1.8em 0 .6em;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card.on{border-color:var(--ok)}
+.head{display:flex;gap:12px;align-items:flex-start}
+.head input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--ok)}
+.pid{font-weight:700;color:var(--acc);margin-right:6px}
+.title{font-weight:600}
+.src{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);
+ border-radius:20px;padding:1px 9px;margin-top:6px}
+.f{margin-top:10px;font-size:15px}
+.f b{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:block}
+code{background:#0d1117;border:1px solid var(--line);padding:.1em .35em;border-radius:5px;font-size:.88em;word-break:break-word}
+.md ul{padding-left:1.2em}.md p{margin:.5em 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#010409;border-top:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+#cmd{flex:1;font:14px ui-monospace,Menlo,monospace;background:var(--card);color:var(--fg);
+ border:1px solid var(--line);border-radius:8px;padding:10px}
+button{font:600 14px inherit;background:var(--ok);color:#04130a;border:0;border-radius:8px;padding:10px 14px}
+</style></head><body><div class="wrap">
+<h1>Self-improve pending -- 2026-12-08</h1>
+<div class="sub">Tick items, copy the line, paste it in Discord #dev. Source: ~/systems/self-improve/pending.md</div>
+<div class="md"><p>Apply protocol: reply in Discord #dev with "self-improve: apply P2, P4" (or "skip P3").
+The dispatched session reads this file, applies exactly the named items (baseline
+commit first when touching ~/systems or skills), moves them to applied.md, and
+replies with proof.</p>
+<p>All ten handled 2026-12-09 (see applied.md): P1, P3, P5, P6, P7, P9 applied; P4 half applied (symlink removed, hide list was already done); P2, P8 already satisfied; P10 reported, no archive move. Nothing open.</p>
+<h2>Routed to creative-feedback gate</h2>
+<ul>
+<li>Shameless hooks must be broad universal attention-grabbers with no product mention; scripts lead taste/low-cal, not fiber (task-lessons prop_a3f7c891): changes shameless-script copy rules</li>
+<li>Shameless scripts and WL copy: specific named product and creator-voice beats generic framing (creative-feedback proposal 1, prop_a3f2c8e1): changes shameless-script/WL copy rules</li>
+</ul>
+<p>Cut 4 low-leverage items (see source reports): camofox_setup.md stale launchd description (memory-hygiene/retro); retro-pipeline skill (skill-garden); TikTok outlier lane Dec 7 verification pass (retro, action date passed); TV PC/mini-itx auto-memory pointer (consolidation 2026-12-01)</p>
+<p>Dropped 9 already-handled items: Digest recycling fixed (retro 2026-12-06, confirmed resolved 2026-12-01); CLAUDE.md growth audit (2026-12-01 P4: trimmed to 9,475 chars); SessionStart cap direction (2026-11-24 P1: intentionally not applied); skillOverrides prune (2026-12-01 P5: already satisfied at 57 keys); CLAUDE.md 10 KB size gate (now under cap at 9,475); gbrain stale hermes/telegram/perplexity pages (2026-12-01 P2: applied); script defaults duplication (consolidation, auto-memory is correct home by design); SHA weekly report pointer lag (consolidation, auto-memory pointer by design); Discord bots compiler KB detail gap (consolidation, design intent)</p></div></div>
+<div class="bar"><div class="in"><input id="cmd" readonly placeholder="tick proposals to build the reply">
+<button id="cp">Copy</button></div></div><script>
+const boxes=[...document.querySelectorAll('input[data-p]')],cmd=document.getElementById('cmd');
+function upd(){const on=boxes.filter(b=>b.checked).map(b=>b.dataset.p);
+ boxes.forEach(b=>b.closest('.card').classList.toggle('on',b.checked));
+ cmd.value=on.length?'self-improve: apply '+on.join(', '):'';}
+boxes.forEach(b=>b.addEventListener('change',upd));
+document.getElementById('cp').onclick=()=>{cmd.select();
+ (navigator.clipboard?navigator.clipboard.writeText(cmd.value):Promise.reject())
+ .catch(()=>document.execCommand('copy'));};
+</script></body></html>
