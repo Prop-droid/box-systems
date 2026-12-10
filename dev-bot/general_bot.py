@@ -175,10 +175,7 @@ async def handle_task(shared: Shared, key: str, thread: discord.Thread,
                     entry["profile"], entry["session"] = key, session_id
                 shared.sessions[str(thread.id)] = entry
                 shared.save()
-            text = reply.strip() or "(no output)"
-            last = None
-            for i in range(0, len(text), 1900):
-                last = await thread.send(text[i:i + 1900])
+            last = await dev_bot.send_reply(thread, reply)  # chunks + [[attach:...]] files
             # compact now, while Tomas reads — unless his next message is already waiting
             # and the context is still safe to run on
             sid = session_id or resume

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# shot — headless Chrome screenshot of a URL or local HTML file, as proof of a UI change.
+# Usage: shot <url|file.html> [out.png] [--mobile] [--tall] [-w W] [-h H] [--wait MS]
+#   default 1440x900; --mobile = 412x915 phone viewport; --tall = 3x height (long pages)
+#   --wait = virtual-time budget for JS to settle (default 8000 ms)
+# Prints the PNG path. Attach it to a Discord reply with a line:  [[attach:/abs/path.png]]
+# Output default: ~/Downloads/shots/<timestamp>.png
+set -euo pipefail
+URL=""; OUT=""; W=1440; H=900; WAIT=8000; MOBILE=0; TALL=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --mobile) MOBILE=1 ;;
+    --tall)   TALL=1 ;;
+    -w) W="$2"; shift ;;
+    -h) H="$2"; shift ;;
+    --wait) WAIT="$2"; shift ;;
+    -*) echo "shot: unknown flag $1" >&2; exit 2 ;;
+    *) if [ -z "$URL" ]; then URL="$1"; else OUT="$1"; fi ;;
+  esac
+  shift
+done
+[ -n "$URL" ] || { sed -n '2,7p' "$0" >&2; exit 2; }
+[ -f "$URL" ] && URL="file://$(readlink -f "$URL")"
+[ "$MOBILE" = 1 ] && { W=412; H=915; }
+[ "$TALL" = 1 ] && H=$((H * 3))
+if [ -z "$OUT" ]; then
+  mkdir -p "$HOME/Downloads/shots"
+  OUT="$HOME/Downloads/shots/$(date +%Y%m%d-%H%M%S).png"
+fi
+OUT="$(readlink -f "$OUT")"
+CHROME="$(command -v google-chrome || command -v chromium || true)"
+[ -n "$CHROME" ] || { echo "shot: no chrome/chromium on PATH" >&2; exit 3; }
+PROFILE="$(mktemp -d)"; trap 'rm -rf "$PROFILE"' EXIT
+ARGS=(--headless=new --disable-gpu --hide-scrollbars --no-first-run --user-data-dir="$PROFILE"
+      --window-size="$W,$H" --virtual-time-budget="$WAIT" --screenshot="$OUT")
+[ "$MOBILE" = 1 ] && ARGS+=(--user-agent="Mozilla/5.0 (Linux; Android 14; Pixel 7 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
+timeout 90 "$CHROME" "${ARGS[@]}" "$URL" >/dev/null 2>&1 || true
+[ -s "$OUT" ] || { echo "shot: no screenshot written for $URL" >&2; exit 1; }
+echo "$OUT"

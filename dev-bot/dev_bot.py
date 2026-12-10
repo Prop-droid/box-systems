@@ -75,6 +75,75 @@ DEFAULT_GUARDRAILS = (
 )
 
 
+# Outbound attachments (2026-12-10): the agent puts `[[attach:/abs/path]]` alone on a line
+# of its final reply; send_reply() uploads the file with the last text chunk and drops the
+# line. Media and PDF only, so a reply can never ship a key or config file by accident.
+ATTACH_RE = re.compile(r"^[ \t]*\[\[attach:[ \t]*(.+?)[ \t]*\]\][ \t]*$\n?", re.M)
+ATTACH_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".mov", ".pdf"}
+ATTACH_MAX = 10                       # Discord's per-message file cap
+ATTACH_FALLBACK_LIMIT = 10 * 1024 * 1024
+ATTACH_HINT = (
+    "Attach files to your Discord reply: put `[[attach:/absolute/path]]` alone on a line in "
+    "your final message. The bot uploads the file and removes the line. Allowed: png jpg "
+    "jpeg webp gif mp4 webm mov pdf; max 10 files; each under the server upload limit "
+    "(about 10 MB). When you change something that is seen (a web UI such as CCC, a report "
+    "page, a chart, an image, a video cut), attach proof: `~/systems/bin/shot <url|file.html> "
+    "[out.png] [--mobile] [--tall]` takes a screenshot and prints its path. Text-only work "
+    "needs no attachment."
+)
+
+
+def split_attachments(text: str, limit: int = ATTACH_FALLBACK_LIMIT) -> tuple[str, list[Path], list[str]]:
+    """(reply without its attach lines, files to upload, one note per skipped file)."""
+    files: list[Path] = []
+    notes: list[str] = []
+    for raw in ATTACH_RE.findall(text):
+        p = Path(os.path.expanduser(raw.strip().strip("`\"'")))
+        if not p.is_absolute() or not p.is_file():
+            notes.append(f"attachment not found: {raw}")
+        elif p.suffix.lower() not in ATTACH_EXT:
+            notes.append(f"attachment type not allowed: {p.name}")
+        elif p.stat().st_size > limit:
+            notes.append(f"attachment too large ({p.stat().st_size / 1e6:.1f} MB): {p}")
+        elif p in files:
+            continue
+        elif len(files) >= ATTACH_MAX:
+            notes.append(f"attachment over the {ATTACH_MAX}-file cap: {p.name}")
+        else:
+            files.append(p)
+    return ATTACH_RE.sub("", text), files, notes
+
+
+async def send_reply(dest, text: str):
+    """Send a reply in <=CHUNK pieces, cut at natural boundaries, with any [[attach:...]]
+    files on the last piece. Returns the last message sent (the compaction anchor)."""
+    limit = getattr(getattr(dest, "guild", None), "filesize_limit", None) or ATTACH_FALLBACK_LIMIT
+    text, files, notes = split_attachments(text, limit)
+    if notes:
+        text = text.rstrip() + "\n" + "\n".join(f"-# ⚠️ {n}" for n in notes)
+    text = text.strip() or ("" if files else "(no output)")
+    while len(text) > CHUNK:
+        window = text[:CHUNK]
+        # break at a natural boundary: paragraph > line > word
+        cut = window.rfind("\n\n")
+        if cut < CHUNK // 2:
+            cut = window.rfind("\n")
+        if cut < CHUNK // 2:
+            cut = window.rfind(" ")
+        if cut < CHUNK // 2:
+            cut = CHUNK
+        await dest.send(text[:cut].rstrip())
+        text = text[cut:].lstrip()
+    if files:
+        try:
+            return await dest.send(text or None, files=[discord.File(str(p)) for p in files])
+        except discord.HTTPException as e:
+            print(f"WARN: attachment upload failed: {e!r}", flush=True)
+            text = (text + "\n" if text else "") + (
+                f"-# ⚠️ attachment upload failed ({e.status}): " + ", ".join(str(p) for p in files))
+    return await dest.send(text[:2000])
+
+
 # Lean one-shot call (2026-11-12 usage audit): no MCP servers, no settings/hooks, no tools,
 # no skills, no transcript. With cwd=/tmp (no project memory) a title call sends about
 # 500 tokens; the plain `claude -p` form sent about 46,000. Text-in/text-out helpers only.
@@ -151,6 +220,12 @@ def system_prompt() -> str:
         except OSError as e:
             print(f"WARN: system prompt file {p}: {e}", flush=True)
     return "\n\n".join(parts) or DEFAULT_GUARDRAILS
+
+
+def turn_system_prompt(sys_prompt: str | None = None) -> str:
+    """The exact system prompt of a bot turn. run_claude and the pre-compact fork must
+    send the same text, or the fork's prefix misses the prompt cache."""
+    return (sys_prompt or system_prompt()) + "\n\n" + ATTACH_HINT
 
 
 def load_sessions() -> dict:
@@ -405,7 +480,7 @@ async def compact_session(session_id: str, cwd: str | None = None, model: str | 
             CLAUDE_BIN, "-p", PRE_COMPACT_FLUSH_PROMPT, "--resume", session_id, "--fork-session",
             "--model", model or os.environ.get("MODEL", "claude-fable-5"),
             *effort_args(),
-            "--append-system-prompt", sys_prompt or system_prompt(),
+            "--append-system-prompt", turn_system_prompt(sys_prompt),
         ]
         # CLAUDE_INVOKED_BY: memory-compiler hooks skip the fork (the real session's
         # PreCompact hook already captures this transcript)
@@ -542,7 +617,7 @@ async def run_claude(prompt: str, resume: str | None, on_block=None,
         "--dangerously-skip-permissions",
         "--output-format", "stream-json",
         "--verbose",
-        "--append-system-prompt", sys_prompt or system_prompt(),
+        "--append-system-prompt", turn_system_prompt(sys_prompt),
     ]
     if resume:
         cmd += ["--resume", resume]
@@ -701,23 +776,7 @@ class ChannelAgent(discord.Client):
         return True
 
     async def send_chunked(self, dest, text: str):
-        text = text.strip() or "(no output)"
-        last = None
-        while text:
-            if len(text) <= CHUNK:
-                return await dest.send(text)
-            window = text[:CHUNK]
-            # break at a natural boundary: paragraph > line > word
-            cut = window.rfind("\n\n")
-            if cut < CHUNK // 2:
-                cut = window.rfind("\n")
-            if cut < CHUNK // 2:
-                cut = window.rfind(" ")
-            if cut < CHUNK // 2:
-                cut = CHUNK
-            last = await dest.send(text[:cut].rstrip())
-            text = text[cut:].lstrip()
-        return last
+        return await send_reply(dest, text)
 
     def queue_for(self, tid: int) -> list[str]:
         return self.queues.setdefault(tid, [])
