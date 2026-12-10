@@ -1,0 +1,12 @@
+[Unit]
+Description=transcript-backup twice a day (15:10, 19:40), when the Mac is likely awake
+
+[Timer]
+# The Mac sleeps at night, so this runs in the workday, not in the night batch.
+# A sleeping Mac is a clean skip; the runner alerts #ops-log after 72 h without a copy.
+OnCalendar=*-*-* 15:10:00
+OnCalendar=*-*-* 19:40:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

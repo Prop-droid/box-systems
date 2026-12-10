@@ -193,8 +193,27 @@ command to prove a change works before the timer fires.
   failed run -> Discord #dev; 401 -> re-auth unit + sign-in URL. Rules:
   `brain-push/README.md`. Dry report: `python3 brain-push/gate.py`.
   Test: `python3 brain-push/test_gate.py`.
-- **transcript-janitor/** — gzip+archive Claude transcripts >30d (never deletes,
-  never touches memory/*.md). Called by agents-weekly; manual: `run_janitor.sh`.
+- **transcript-janitor/** — gzip+archive Claude transcripts >30d to
+  `~/.claude/archive/projects` (verifies the .gz before it removes the raw file,
+  never touches memory/*.md). Called by agents-weekly; manual: `run_janitor.sh`,
+  dry run `DRY_RUN=1`. It archived nothing from Aug to 2026-12-10 (`dirname` read
+  the `-home-tomas` dirs as options and the run still said ok); fixed, and the
+  CLI's own 30-day delete is off (`cleanupPeriodDays: 3650` in
+  `~/.claude/settings.json`), so this script alone moves transcripts.
+  `backup_to_mac.sh` (`transcript-backup.timer`, 15:10 + 19:40) rsyncs live
+  `*.jsonl` + the archive to `mac:~/Backups/agent-box-claude/{live,archive}`
+  with no `--delete`; on the Mac it drops a raw copy once its .gz is there. A
+  sleeping Mac = skip, exit 0; #ops-log alert after 72 h without a copy
+  (`.state/transcript-backup.last-ok`). Dry run `DRY_RUN=1`. Never point it at
+  `gdrive-personal`: transcripts hold work data (account split).
+- **dev-bot/** (reply attachments, 2026-12-10) — a line `[[attach:/abs/path]]`
+  alone in an agent's final reply makes the bot upload that file with the last
+  text chunk (`send_reply` in `dev_bot.py`; general-bot and qa-bot share it).
+  png/jpg/webp/gif/mp4/webm/mov/pdf only, 10 files, server limit ~10 MB each.
+  `ATTACH_HINT` rides on every claude turn's system prompt and on the
+  pre-compact fork (same text, or the fork misses the prompt cache).
+  `bin/shot <url|file.html> [out.png] [--mobile] [--tall]` = headless-Chrome
+  screenshot for proof. A bot keeps old code until `restart_when_idle.sh` runs.
 - **laya/** — always-on local Jev clone (Laya, CPU) on 127.0.0.1:8095,
   `laya.service`; lazy-loads, unloads after 15 min idle (~2 GB when warm).
   Client `lib/decide.py` (`yes/choose/ask_batch`, None = escalate to Claude).

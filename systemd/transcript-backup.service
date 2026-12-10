@@ -1,0 +1,8 @@
+[Unit]
+Description=transcript-backup: copy Claude session transcripts (live + archive) to the Mac
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash %h/systems/transcript-janitor/backup_to_mac.sh
+Nice=10
+TimeoutStartSec=2h
